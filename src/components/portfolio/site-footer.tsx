@@ -11,7 +11,7 @@ export function SiteFooter() {
       <div className="footer-inner">
         <p className="eyebrow">Contato</p>
         <h2>
-          Um bom projeto começa com um <span>“e se…”</span>
+          Vamos <span>conversar</span>
         </h2>
 
         <div className="visitor-grid">
@@ -25,9 +25,6 @@ export function SiteFooter() {
             <h3>Redes</h3>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="footer-link">
               LinkedIn <ArrowUpRight />
-            </a>
-            <a href={profile.behance} target="_blank" rel="noreferrer" className="footer-link">
-              Behance <ArrowUpRight />
             </a>
           </div>
           <div>

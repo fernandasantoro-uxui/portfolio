@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Linkedin, Mail } from "lucide-react";
+import { Linkedin, Mail } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { ExperienceArt } from "@/components/portfolio/decorative-shapes";
@@ -40,11 +40,6 @@ function ExperiencePage() {
               <Button asChild variant="primary" size="lg">
                 <a href={profile.linkedin} target="_blank" rel="noreferrer">
                   LinkedIn <Linkedin />
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <a href={profile.behance} target="_blank" rel="noreferrer">
-                  Behance <ArrowUpRight />
                 </a>
               </Button>
               <Button asChild variant="outline" size="lg">

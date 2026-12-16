@@ -21,7 +21,7 @@ export type Project = {
   scene: SceneName;
   /** Caminho de imagem opcional em /public */
   cover?: string;
-  /** Link do estudo de caso (Behance, Notion, página interna...) */
+  /** Link do estudo de caso (Notion, PDF, página interna...) */
   href?: string;
 };
 
@@ -36,7 +36,6 @@ export const projects: Project[] = [
       "Redesenho do painel principal para reduzir o tempo de leitura dos indicadores e aumentar a confiança nas decisões.",
     tags: ["Pesquisa", "Data viz", "Design System"],
     scene: "stripes",
-    href: "https://www.behance.net/fernandasantoro",
   },
   {
     id: "onboarding-b2b",
@@ -48,7 +47,6 @@ export const projects: Project[] = [
       "Fluxo de ativação guiado que leva novas empresas do cadastro ao primeiro valor em poucos passos.",
     tags: ["Discovery", "Fluxos", "Testes de usabilidade"],
     scene: "waves",
-    href: "https://www.behance.net/fernandasantoro",
   },
   {
     id: "app-agendamentos",
@@ -60,7 +58,6 @@ export const projects: Project[] = [
       "Interface mobile para profissionais autônomos organizarem horários, clientes e lembretes sem fricção.",
     tags: ["Mobile", "UI", "Protótipo"],
     scene: "dots",
-    href: "https://www.behance.net/fernandasantoro",
   },
   {
     id: "design-system",
@@ -72,7 +69,6 @@ export const projects: Project[] = [
       "Base de componentes, tokens e documentação para acelerar squads e manter consistência entre produtos.",
     tags: ["Design System", "Tokens", "Documentação"],
     scene: "arcs",
-    href: "https://www.behance.net/fernandasantoro",
   },
 ];
 
