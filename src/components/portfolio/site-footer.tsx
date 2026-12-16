@@ -1,19 +1,22 @@
 import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 
+import { ContactArt } from "@/components/portfolio/decorative-shapes";
+
 import { profile } from "@/data/resume";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer" id="contato">
+      <ContactArt className="footer-art" />
       <div className="footer-inner">
-        <p className="eyebrow">Informações ao visitante</p>
+        <p className="eyebrow">Contato</p>
         <h2>
           Um bom projeto começa com um <span>“e se…”</span>
         </h2>
 
         <div className="visitor-grid">
           <div>
-            <h3>Contato</h3>
+            <h3>E-mail</h3>
             <a href={`mailto:${profile.email}`} className="footer-link">
               {profile.email} <Mail />
             </a>
@@ -28,7 +31,7 @@ export function SiteFooter() {
             </a>
           </div>
           <div>
-            <h3>Visitação</h3>
+            <h3>Disponibilidade</h3>
             <p>Aberta a novas oportunidades e boas conversas sobre produto.</p>
           </div>
         </div>

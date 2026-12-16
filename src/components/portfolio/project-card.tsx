@@ -1,34 +1,33 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { ProjectScene } from "@/components/portfolio/decorative-shapes";
-import { Easel, MuseumLabel } from "@/components/portfolio/easel";
 import type { Project } from "@/data/projects";
 
 type ProjectCardProps = {
   project: Project;
-  index: number;
 };
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const external = project.href?.startsWith("http");
-  const number = String(index + 1).padStart(2, "0");
 
   const content = (
     <>
-      <Easel>
+      <div className="project-cover">
         {project.cover ? <img src={project.cover} alt="" loading="lazy" /> : <ProjectScene name={project.scene} />}
-      </Easel>
-      <div className="project-label">
-        <MuseumLabel
-          number={number}
-          title={project.title}
-          year={project.year}
-          lines={[
-            project.client,
-            <em key="t">{project.tags.join(", ")}</em>,
-          ]}
-        />
+      </div>
+      <div className="project-body">
+        <p className="project-meta">
+          <span>{project.category}</span>
+          <span>{project.year}</span>
+        </p>
+        <h3>{project.title}</h3>
         <p className="project-summary">{project.summary}</p>
+        <p className="project-client">{project.client}</p>
+        <ul className="project-tags" aria-label="Competências">
+          {project.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
         {project.href && (
           <span className="project-more">
             Ver estudo de caso <ArrowUpRight />
@@ -44,7 +43,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <a
           href={project.href}
           className="project-link"
-          aria-label={`${project.title} — ver estudo de caso`}
           {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
         >
           {content}

@@ -4,7 +4,6 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { AboutArt, HeroArt } from "@/components/portfolio/decorative-shapes";
-import { Easel, MuseumLabel } from "@/components/portfolio/easel";
 import { ProjectCard } from "@/components/portfolio/project-card";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
@@ -32,13 +31,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-/** Ficha técnica da "exposição" no topo da página. */
-const exhibitionFacts = [
-  { label: "Artista", value: "Fernanda Santoro, UX/UI Designer" },
-  { label: "Período", value: "2021 – 2026" },
-  { label: "Técnica", value: "Pesquisa, fluxos, interface e design system" },
-  { label: "Território", value: "Produtos digitais B2B — RH, farmacêutico e educação" },
-];
+const specialties = ["Pesquisa e usabilidade", "Fluxos e jornadas", "Design System", "IA no design"];
 
 /** Cronologia montada a partir do currículo (src/data/resume.ts). */
 const chronology = [
@@ -77,58 +70,42 @@ function Index() {
       <SiteHeader />
 
       <main>
-        {/* ---------- Parede de entrada ---------- */}
+        {/* ---------- Hero ---------- */}
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <div className="hero-text">
-            <p className="eyebrow">Exposição permanente</p>
+            <p className="eyebrow">UX/UI Designer · Produtos digitais B2B</p>
             <h1 id="hero-title">
-              O complexo,
-              <br />
-              simples.
+              Eu desenho o complexo para parecer <span>simples.</span>
             </h1>
             <p className="hero-lead">
-              Eu desenho o complexo para parecer simples. Uma mostra dos trabalhos de Fernanda Santoro
-              em produtos digitais B2B.
+              Sou a Fernanda Santoro, UX/UI Designer com experiência em produtos digitais B2B — RH,
+              farmacêutico e educação.
             </p>
-
-            <dl className="facts">
-              {exhibitionFacts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-
             <div className="hero-actions">
-              <a href="#acervo" className="cta cta-primary">
-                Visitar o acervo <ArrowDown />
+              <a href="#projetos" className="cta cta-primary">
+                Ver projetos <ArrowDown />
               </a>
               <Link to="/experiencia" className="cta">
-                Ver catálogo <ArrowRight />
+                Ver experiência <ArrowRight />
               </Link>
             </div>
+            <ul className="specialties" aria-label="Especialidades">
+              {specialties.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
 
-          <figure className="hero-art">
-            <Easel>
-              <HeroArt />
-            </Easel>
-            <figcaption>
-              <MuseumLabel
-                title="O complexo, simples"
-                year="2026"
-                lines={["Linhas e formas sobre papel", <em key="c">Coleção da artista</em>]}
-              />
-            </figcaption>
-          </figure>
+          <div className="hero-art" aria-hidden="true">
+            <HeroArt />
+          </div>
         </section>
 
-        {/* ---------- Texto curatorial ---------- */}
+        {/* ---------- Sobre ---------- */}
         <section className="about-section" id="sobre" aria-labelledby="about-title">
           <div className="about-grid">
             <div className="about-side">
-              <p className="eyebrow">Texto curatorial</p>
+              <p className="eyebrow">Sobre mim</p>
               <AboutArt className="bio-art" />
             </div>
             <div className="wall-text">
@@ -149,7 +126,7 @@ function Index() {
 
           <div className="chronology">
             <div className="chronology-head">
-              <h3 className="list-title">Cronologia</h3>
+              <h3 className="list-title">Trajetória</h3>
               <Link to="/experiencia" className="text-link">
                 Experiência completa <ArrowRight />
               </Link>
@@ -167,11 +144,11 @@ function Index() {
           </div>
 
           <div className="principles">
-            <h3 className="list-title">Método</h3>
+            <h3 className="list-title">Como eu trabalho</h3>
             <ol className="principles-list">
               {principles.map((principle, i) => (
                 <li key={principle.title}>
-                  <span className="principle-num">{["I", "II", "III"][i]}</span>
+                  <span className="principle-dot" style={{ background: ["var(--orange)", "var(--pink)", "var(--green)"][i] }} />
                   <h4>{principle.title}</h4>
                   <p>{principle.text}</p>
                 </li>
@@ -180,11 +157,11 @@ function Index() {
           </div>
         </section>
 
-        {/* ---------- Acervo ---------- */}
-        <section className="projects-section" id="acervo" aria-labelledby="projects-title">
+        {/* ---------- Projetos ---------- */}
+        <section className="projects-section" id="projetos" aria-labelledby="projects-title">
           <div className="projects-head">
             <div>
-              <p className="eyebrow">Acervo</p>
+              <p className="eyebrow">Projetos selecionados</p>
               <h2 id="projects-title">
                 Menos “complicado”. <span>Mais “quero usar”.</span>
               </h2>
@@ -195,7 +172,7 @@ function Index() {
           </div>
 
           <div className="project-toolbar">
-            <div className="project-filters" role="group" aria-label="Filtrar obras por categoria">
+            <div className="project-filters" role="group" aria-label="Filtrar projetos por categoria">
               {projectCategories.map((category) => (
                 <button
                   key={category}
@@ -203,18 +180,18 @@ function Index() {
                   aria-pressed={activeCategory === category}
                   onClick={() => setActiveCategory(category)}
                 >
-                  {category === "Todos" ? "Todas as obras" : category}
+                  {category}
                 </button>
               ))}
             </div>
             <span className="project-count">
-              {visibleProjects.length} {visibleProjects.length === 1 ? "obra" : "obras"}
+              {visibleProjects.length} {visibleProjects.length === 1 ? "projeto" : "projetos"}
             </span>
           </div>
 
           <div className="projects-grid" aria-live="polite">
-            {visibleProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+            {visibleProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
 

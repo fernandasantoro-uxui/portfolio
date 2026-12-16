@@ -9,7 +9,7 @@ export function SiteHeader() {
       </Link>
       <nav className="main-nav" aria-label="Navegação principal">
         <Link to="/" hash="sobre">Sobre</Link>
-        <Link to="/" hash="acervo">Acervo</Link>
+        <Link to="/" hash="projetos">Projetos</Link>
         <Link to="/experiencia" className="nav-page">Experiência</Link>
         <Link to="/" hash="contato" className="nav-contact">Contato</Link>
       </nav>
