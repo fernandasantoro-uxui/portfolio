@@ -1,9 +1,11 @@
 /**
  * Projetos do portfólio.
- * ⚠️ Conteúdo de EXEMPLO — substitua títulos, textos, links e cores pelos seus estudos de caso reais.
+ * Conteúdo de EXEMPLO — substitua títulos, textos, links e cores pelos seus estudos de caso reais.
  * Para usar uma imagem de capa, coloque o arquivo em /public/projects/ e preencha `cover`
  * (ex.: cover: "/projects/fintech.jpg").
  */
+
+import type { PatternName } from "@/components/portfolio/decorative-shapes";
 
 export type ProjectCategory = "Product Design" | "UX/UI" | "SaaS B2B";
 
@@ -15,8 +17,8 @@ export type Project = {
   year: string;
   summary: string;
   tags: string[];
-  /** Cor de destaque do card (qualquer cor CSS) */
-  accent: string;
+  /** Estampa da capa enquanto não houver imagem: "bloom" | "stripes" | "dots" | "meadow" */
+  pattern: PatternName;
   /** Caminho de imagem opcional em /public */
   cover?: string;
   /** Link do estudo de caso (Behance, Notion, página interna...) */
@@ -33,7 +35,7 @@ export const projects: Project[] = [
     summary:
       "Redesenho do painel principal para reduzir o tempo de leitura dos indicadores e aumentar a confiança nas decisões.",
     tags: ["Pesquisa", "Data viz", "Design System"],
-    accent: "#ff5a36",
+    pattern: "bloom",
     href: "https://www.behance.net/fernandasantoro",
   },
   {
@@ -45,7 +47,7 @@ export const projects: Project[] = [
     summary:
       "Fluxo de ativação guiado que leva novas empresas do cadastro ao primeiro valor em poucos passos.",
     tags: ["Discovery", "Fluxos", "Testes de usabilidade"],
-    accent: "#c9b6ff",
+    pattern: "stripes",
     href: "https://www.behance.net/fernandasantoro",
   },
   {
@@ -57,7 +59,7 @@ export const projects: Project[] = [
     summary:
       "Interface mobile para profissionais autônomos organizarem horários, clientes e lembretes sem fricção.",
     tags: ["Mobile", "UI", "Protótipo"],
-    accent: "#d7f25c",
+    pattern: "meadow",
     href: "https://www.behance.net/fernandasantoro",
   },
   {
@@ -69,7 +71,7 @@ export const projects: Project[] = [
     summary:
       "Base de componentes, tokens e documentação para acelerar squads e manter consistência entre produtos.",
     tags: ["Design System", "Tokens", "Documentação"],
-    accent: "#7ad3ff",
+    pattern: "dots",
     href: "https://www.behance.net/fernandasantoro",
   },
 ];

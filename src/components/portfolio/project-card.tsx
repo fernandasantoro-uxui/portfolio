@@ -1,16 +1,13 @@
-import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 
+import { Pattern } from "@/components/portfolio/decorative-shapes";
 import type { Project } from "@/data/projects";
 
 type ProjectCardProps = {
   project: Project;
-  index: number;
 };
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
-  const number = String(index + 1).padStart(2, "0");
-  const style = { "--accent": project.accent } as CSSProperties;
+export function ProjectCard({ project }: ProjectCardProps) {
   const external = project.href?.startsWith("http");
 
   const content = (
@@ -19,29 +16,22 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {project.cover ? (
           <img src={project.cover} alt="" loading="lazy" />
         ) : (
-          <div className="project-cover-placeholder" aria-hidden="true">
-            <span className="cover-window">
-              <i /><i /><i />
-            </span>
-            <span className="cover-lines">
-              <b /><b /><b />
-            </span>
-          </div>
+          <Pattern name={project.pattern} />
         )}
-        <span className="project-number">{number}</span>
-        <span className="project-arrow" aria-hidden="true">
-          <ArrowUpRight />
-        </span>
+        <span className="project-tag">{project.category}</span>
       </div>
       <div className="project-body">
-        <div className="project-meta">
-          <span>{project.category}</span>
-          <span>{project.year}</span>
+        <div className="project-title-row">
+          <h3>{project.title}</h3>
+          <span className="project-arrow" aria-hidden="true">
+            <ArrowUpRight />
+          </span>
         </div>
-        <h3>{project.title}</h3>
-        <p className="project-client">{project.client}</p>
         <p className="project-summary">{project.summary}</p>
-        <ul className="project-tags">
+        <p className="project-meta">
+          {project.client} · {project.year}
+        </p>
+        <ul className="project-tags" aria-label="Competências">
           {project.tags.map((tag) => (
             <li key={tag}>{tag}</li>
           ))}
@@ -51,7 +41,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   );
 
   return (
-    <article className="project-card" style={style}>
+    <article className="project-card">
       {project.href ? (
         <a
           href={project.href}

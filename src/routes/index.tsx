@@ -1,17 +1,9 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ArrowDown,
-  ArrowDownRight,
-  ArrowUpRight,
-  Asterisk,
-  Linkedin,
-  Mail,
-  MoveDownRight,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Linkedin, Mail } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
-import { FlowerMark, SparkMark } from "@/components/portfolio/decorative-shapes";
+import { Bloom, BloomTile, Dots, Meadow, Stripes } from "@/components/portfolio/decorative-shapes";
 import { ProjectCard } from "@/components/portfolio/project-card";
 import { Button } from "@/components/ui/button";
 import { projectCategories, projects } from "@/data/projects";
@@ -37,19 +29,21 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const specialties = ["Product Design", "UX/UI", "SaaS B2B", "Design Systems"];
+
 const principles = [
   {
-    number: "01",
+    color: "var(--orange)",
     title: "Entender antes de desenhar",
     text: "Contexto, escuta e boas perguntas para encontrar o problema que realmente importa.",
   },
   {
-    number: "02",
+    color: "var(--teal)",
     title: "Dar forma à complexidade",
     text: "Fluxos, sistemas e interfaces que organizam informação sem apagar a personalidade.",
   },
   {
-    number: "03",
+    color: "var(--yellow)",
     title: "Testar, lapidar, simplificar",
     text: "Decisões iteradas com atenção aos detalhes e ao que faz sentido para quem usa.",
   },
@@ -66,136 +60,114 @@ function Index() {
     <div className="portfolio-shell">
       <header className="site-header">
         <a href="#inicio" className="brand-mark" aria-label="Fernanda Santoro — início">
-          FS<span>✳</span>
+          fernanda santoro
         </a>
         <nav className="main-nav" aria-label="Navegação principal">
-          <a href="#sobre">Sobre mim</a>
+          <a href="#sobre">Sobre</a>
           <a href="#projetos">Projetos</a>
+          <a href="#contato">Contato</a>
         </nav>
-        <Button asChild variant="pop" size="xl" className="header-cta">
-          <a href="#projetos">
-            Ver projetos <ArrowDownRight />
-          </a>
-        </Button>
       </header>
 
       <main>
+        {/* ---------- Hero ---------- */}
         <section className="hero" id="inicio" aria-labelledby="hero-title">
-          <div className="hero-topline">
-            <span>Portfólio / 2026</span>
-            <span className="hero-location">Product Designer · UX/UI · SaaS B2B</span>
-          </div>
-
-          <div className="hero-name-wrap">
-            <h1 id="hero-title" className="hero-title">
-              <span>Fernanda</span>
-              <span className="hero-last-name">Santoro</span>
+          <div className="hero-text">
+            <p className="eyebrow">Product Designer · UX/UI · SaaS B2B</p>
+            <h1 id="hero-title">
+              Eu desenho o complexo para parecer <span>simples.</span>
             </h1>
-            <div className="hero-scribble" aria-hidden="true">
-              <svg viewBox="0 0 460 60">
-                <path d="M8 39c82-25 177 15 266-6 67-16 122-18 178 2" />
-                <path d="M52 51c93-15 190 4 280-11" />
-              </svg>
-            </div>
-          </div>
-
-          <div className="hero-intro">
-            <span className="intro-icon" aria-hidden="true">
-              <Asterisk />
-            </span>
-            <p>
-              Eu desenho o <strong>complexo</strong> para parecer <em>simples.</em>
+            <p className="hero-lead">
+              Sou a Fernanda Santoro. Transformo produtos digitais complexos em experiências claras,
+              úteis e com personalidade.
             </p>
-          </div>
-
-          <div className="hero-flower" aria-hidden="true">
-            <FlowerMark />
-          </div>
-          <div className="hero-sticker" aria-hidden="true">
-            <span>ideias fora</span>
-            <strong>da caixa!</strong>
-            <MoveDownRight />
-          </div>
-          <SparkMark className="hero-spark" />
-
-          <a href="#sobre" className="scroll-cue">
-            <span>Role para conhecer</span>
-            <ArrowDown />
-          </a>
-        </section>
-
-        <div className="marquee" aria-label="Especialidades">
-          <div className="marquee-track">
-            {[0, 1].map((copy) => (
-              <div className="marquee-content" key={copy} aria-hidden={copy === 1}>
-                <span>PRODUCT DESIGN</span><i>✦</i>
-                <span>UX / UI</span><i>✦</i>
-                <span>SAAS B2B</span><i>✦</i>
-                <span>CRIATIVIDADE COM PROPÓSITO</span><i>✦</i>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <section className="about-section" id="sobre" aria-labelledby="about-title">
-          <div className="section-label light-label">
-            <span>01</span>
-            <span>Sobre mim</span>
-          </div>
-
-          <div className="about-heading-grid">
-            <h2 id="about-title">
-              Design para fazer<br />
-              <span>“agora faz sentido!”</span>
-            </h2>
-            <div className="about-stamp" aria-hidden="true">
-              <SparkMark />
-              <span>curiosidade<br />sempre ON</span>
+            <div className="hero-actions">
+              <Button asChild variant="primary" size="xl">
+                <a href="#projetos">
+                  Ver projetos <ArrowDown />
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="xl">
+                <a href="#contato">Vamos conversar</a>
+              </Button>
             </div>
-          </div>
-
-          <div className="about-content-grid">
-            <div className="bio-card">
-              <span className="bio-tape" aria-hidden="true" />
-              <p className="bio-lead">Oi, eu sou a Fernanda. <span>👋</span></p>
-              <p>
-                Product Designer com foco em UX/UI e produtos SaaS B2B. Meu trabalho começa na escuta e ganha forma em experiências que ajudam pessoas a entender, agir e decidir com confiança.
-              </p>
-              <p>
-                Gosto de unir raciocínio estruturado e repertório visual — porque clareza e personalidade podem, sim, dividir a mesma tela.
-              </p>
-              <div className="bio-signature" aria-label="Assinatura: Fernanda">Fernanda</div>
-            </div>
-
-            <ol className="principles-list">
-              {principles.map((principle) => (
-                <li key={principle.number}>
-                  <span>{principle.number}</span>
-                  <div>
-                    <h3>{principle.title}</h3>
-                    <p>{principle.text}</p>
-                  </div>
-                </li>
+            <ul className="specialties" aria-label="Especialidades">
+              {specialties.map((item) => (
+                <li key={item}>{item}</li>
               ))}
-            </ol>
+            </ul>
+          </div>
+
+          <div className="hero-art" aria-hidden="true">
+            <div className="tile tile-a"><BloomTile /></div>
+            <div className="tile tile-b"><Stripes /></div>
+            <div className="tile tile-c"><Dots /></div>
+            <div className="tile tile-d"><Meadow /></div>
+            <div className="hero-badge">
+              <strong>fernanda santoro</strong>
+              <span>portfólio 2026</span>
+            </div>
           </div>
         </section>
 
-        <section className="projects-section" id="projetos" aria-labelledby="projects-title">
-          <div className="section-label">
-            <span>02</span>
-            <span>Projetos selecionados</span>
+        <div className="stripe-band" aria-hidden="true" />
+
+        {/* ---------- Sobre ---------- */}
+        <section className="about-section" id="sobre" aria-labelledby="about-title">
+          <div className="section-head">
+            <p className="eyebrow">Sobre mim</p>
+            <h2 id="about-title">
+              Design para fazer <span>“agora faz sentido!”</span>
+            </h2>
           </div>
 
-          <div className="projects-heading">
-            <h2 id="projects-title">Menos “complicado”.<br /><span>Mais “quero usar”.</span></h2>
-            <p>
-              Alguns estudos de caso sobre como estratégia, pesquisa e interface podem trabalhar juntas.
+          <div className="about-grid">
+            <div className="bio">
+              <Bloom className="bio-bloom" />
+              <p className="bio-lead">Oi, eu sou a Fernanda.</p>
+              <p>
+                Product Designer com foco em UX/UI e produtos SaaS B2B. Meu trabalho começa na escuta e
+                ganha forma em experiências que ajudam pessoas a entender, agir e decidir com confiança.
+              </p>
+              <p>
+                Gosto de unir raciocínio estruturado e repertório visual — porque clareza e
+                personalidade podem, sim, dividir a mesma tela.
+              </p>
+            </div>
+
+            <div className="principles">
+              <h3 className="principles-title">Como eu trabalho</h3>
+              <ol className="principles-list">
+                {principles.map((principle) => (
+                  <li key={principle.title}>
+                    <span className="principle-dot" style={{ background: principle.color }} />
+                    <div>
+                      <h4>{principle.title}</h4>
+                      <p>{principle.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Projetos ---------- */}
+        <section className="projects-section" id="projetos" aria-labelledby="projects-title">
+          <div className="projects-head">
+            <div className="section-head">
+              <p className="eyebrow">Projetos selecionados</p>
+              <h2 id="projects-title">
+                Menos “complicado”. <span>Mais “quero usar”.</span>
+              </h2>
+            </div>
+            <p className="section-intro">
+              Estudos de caso sobre como estratégia, pesquisa e interface podem trabalhar juntas.
             </p>
           </div>
 
           <div className="project-toolbar">
-            <div className="project-filters" aria-label="Filtrar projetos por categoria">
+            <div className="project-filters" role="group" aria-label="Filtrar projetos por categoria">
               {projectCategories.map((category) => (
                 <button
                   key={category}
@@ -208,58 +180,59 @@ function Index() {
               ))}
             </div>
             <span className="project-count">
-              {String(visibleProjects.length).padStart(2, "0")} {visibleProjects.length === 1 ? "projeto" : "projetos"}
+              {visibleProjects.length} {visibleProjects.length === 1 ? "projeto" : "projetos"}
             </span>
           </div>
 
           <div className="projects-grid" aria-live="polite">
-            {visibleProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+            {visibleProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
 
           <div className="behance-cta">
-            <p>
-              <Asterisk aria-hidden="true" />
-              Quer ver processos, detalhes e bastidores?
-            </p>
-            <Button asChild variant="paper" size="xl">
-              <a
-                href="https://www.behance.net/fernandasantoro"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Explorar meu Behance <ArrowUpRight />
-              </a>
-            </Button>
+            <p>Quer ver processos, detalhes e bastidores?</p>
+            <a href="https://www.behance.net/fernandasantoro" target="_blank" rel="noreferrer">
+              Explorar meu Behance <ArrowUpRight />
+            </a>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="footer-flower" aria-hidden="true"><FlowerMark /></div>
-        <p className="footer-kicker">Fim da página, começo de uma conversa?</p>
-        <h2>Um bom projeto começa<br />com um <em>“e se...”</em></h2>
-        <div className="footer-actions">
-          <Button asChild variant="pop" size="xl">
-            <a href="mailto:fernandabalbys@gmail.com">
-              Enviar um e-mail <Mail />
-            </a>
-          </Button>
-          <Button asChild variant="paper" size="xl">
-            <a
-              href="https://www.linkedin.com/in/fernanda-santoro-2a335a1a2/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Conectar no LinkedIn <Linkedin />
-            </a>
-          </Button>
+      {/* ---------- Contato ---------- */}
+      <footer className="site-footer" id="contato">
+        <Bloom className="footer-bloom" />
+        <div className="footer-inner">
+          <p className="eyebrow">Contato</p>
+          <h2>
+            Um bom projeto começa com um <span>“e se…”</span>
+          </h2>
+          <p className="footer-lead">
+            Estou aberta a novas oportunidades e boas conversas sobre produto.
+          </p>
+          <div className="footer-actions">
+            <Button asChild variant="light" size="xl">
+              <a href="mailto:fernandabalbys@gmail.com">
+                Enviar um e-mail <Mail />
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="xl" className="btn-on-dark">
+              <a
+                href="https://www.linkedin.com/in/fernanda-santoro-2a335a1a2/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Conectar no LinkedIn <Linkedin />
+              </a>
+            </Button>
+          </div>
+          <p className="footer-email">fernandabalbys@gmail.com</p>
         </div>
         <div className="footer-bottom">
           <span>Fernanda Santoro © 2026</span>
-          <a href="#inicio">Voltar ao topo <ArrowDown className="footer-up-arrow" /></a>
-          <span>Feito com intenção + personalidade</span>
+          <a href="#inicio">
+            Voltar ao topo <ArrowRight className="footer-up-arrow" />
+          </a>
         </div>
       </footer>
       <BackToTop />

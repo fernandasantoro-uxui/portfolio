@@ -9,9 +9,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "btn-ink",
-        pop: "btn-pop",
-        paper: "btn-paper",
+        default: "btn-primary",
+        primary: "btn-primary",
+        outline: "btn-outline",
+        light: "btn-light",
         ghost: "btn-ghost",
       },
       size: {
@@ -19,6 +20,7 @@ const buttonVariants = cva(
         sm: "h-8 px-3 text-xs rounded-full",
         lg: "h-12 px-6 text-base rounded-full",
         xl: "h-14 px-7 text-base rounded-full",
+        md: "h-11 px-5 text-sm rounded-full",
       },
     },
     defaultVariants: {
