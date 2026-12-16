@@ -19,7 +19,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div className="project-body">
         <p className="project-meta">
           <span>{project.category}</span>
-          <span>{project.year}</span>
+          {project.year && <span>{project.year}</span>}
         </p>
         <h3>{project.title}</h3>
         <p className="project-summary">{project.summary}</p>

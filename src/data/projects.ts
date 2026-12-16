@@ -1,20 +1,22 @@
 /**
  * Projetos do portfólio.
- * O primeiro (DynaMarket) é real; os demais ainda são EXEMPLOS para substituir.
+ * Os dois primeiros (DynaMarket e Mori) são reais; os demais ainda são EXEMPLOS para substituir.
  * Capa: importe a imagem de src/assets (como no DynaMarket) ou use um caminho em /public.
  */
 
 import type { SceneName } from "@/components/portfolio/decorative-shapes";
 import dynamarketCover from "@/assets/cases/dynamarket/executar-thumb.webp";
+import moriCover from "@/assets/cases/mori/papelaria-geral-thumb.webp";
 
-export type ProjectCategory = "Product Design" | "UX/UI" | "SaaS B2B";
+export type ProjectCategory = "Product Design" | "UX/UI" | "Identidade visual" | "SaaS B2B";
 
 export type Project = {
   id: string;
   title: string;
   client: string;
   category: ProjectCategory;
-  year: string;
+  /** Opcional: deixe vazio enquanto não houver ano confirmado */
+  year?: string;
   summary: string;
   tags: string[];
   /** Ilustração da capa enquanto não houver imagem: "stripes" | "waves" | "dots" | "arcs" */
@@ -38,6 +40,18 @@ export const projects: Project[] = [
     scene: "stripes",
     cover: dynamarketCover,
     href: "/projetos/dynamarket",
+  },
+  {
+    id: "mori",
+    title: "Mori: identidade visual",
+    client: "Projeto acadêmico em equipe · UDESC",
+    category: "Identidade visual",
+    summary:
+      "Branding de uma editora e gráfica independente que ajuda escritores iniciantes a publicar livros de terror e suspense.",
+    tags: ["Branding", "Estratégia de marca", "Aplicações"],
+    scene: "dots",
+    cover: moriCover,
+    href: "/projetos/mori",
   },
   {
     id: "onboarding-b2b",

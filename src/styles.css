@@ -1016,6 +1016,41 @@ a.chrono-entry:hover strong { color: var(--orange); }
 .project-cover.has-shot { background: var(--pink); padding: 28px 0 0 28px; }
 .project-cover.has-shot img { object-position: top left; box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35); }
 
+/* Case Mori (identidade visual) */
+.case-section-intro { margin-top: 18px; color: var(--ink-2); font-size: 1.05rem; max-width: 62ch; }
+.mori-gap { margin-top: clamp(28px, 4vw, 48px); }
+.mori-services { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.mori-services li { padding: 14px 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 1.1rem; letter-spacing: -0.02em; }
+.mori-values { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); }
+.mori-values li { padding: 18px 20px 20px; background: #1f2b29; color: #d5d2c8; display: grid; gap: 8px; align-content: start; }
+.mori-values h4 { font-size: 1.35rem; letter-spacing: -0.03em; color: #5fb79f; }
+.mori-values p { font-size: 0.95rem; line-height: 1.45; }
+.mori-voice { margin-top: clamp(48px, 6vw, 80px); }
+.mori-text { font-size: 1.05rem; color: var(--ink-2); max-width: 46ch; }
+.mori-traits { display: block; margin-bottom: 4px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #348671; }
+.mori-motion { margin: 0; background: #24444b; display: grid; place-items: center; }
+.mori-motion img { display: block; width: 100%; max-width: 1400px; height: auto; }
+.mori-matrix { margin-top: clamp(40px, 5vw, 64px); align-items: center; }
+.mori-axes { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.mori-axes li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; font-size: 0.95rem; }
+.mori-axes span { height: 1px; background: var(--line); }
+.mori-axes em { font-style: normal; color: var(--ink-2); }
+.mori-note { color: var(--ink-2); font-size: 0.95rem; }
+.mori-swatches { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mori-swatch { display: grid; align-content: space-between; gap: 40px; min-height: 260px; padding: 22px; }
+.mori-swatch strong { font-family: var(--font-display); font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 500; letter-spacing: -0.03em; }
+.mori-swatch dl { margin: 0; display: grid; gap: 4px; font-size: 0.85rem; }
+.mori-swatch dl div { display: grid; grid-template-columns: 70px 1fr; }
+.mori-swatch dt { opacity: 0.7; }
+.mori-swatch dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+@media (max-width: 900px) {
+  .mori-values { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .mori-swatches { grid-template-columns: 1fr; }
+  .mori-swatch { min-height: 0; gap: 24px; }
+}
+
 /* ==========================================================
    Voltar ao topo
    ========================================================== */

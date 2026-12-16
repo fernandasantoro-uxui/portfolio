@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExperienciaRouteImport } from './routes/experiencia'
 import { Route as ProjetosDynamarketRouteImport } from './routes/projetos.dynamarket'
+import { Route as ProjetosMoriRouteImport } from './routes/projetos.mori'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,49 @@ const ProjetosDynamarketRoute = ProjetosDynamarketRouteImport.update({
   path: '/projetos/dynamarket',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjetosMoriRoute = ProjetosMoriRouteImport.update({
+  id: '/projetos/mori',
+  path: '/projetos/mori',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/experiencia': typeof ExperienciaRoute
   '/projetos/dynamarket': typeof ProjetosDynamarketRoute
+  '/projetos/mori': typeof ProjetosMoriRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/experiencia': typeof ExperienciaRoute
   '/projetos/dynamarket': typeof ProjetosDynamarketRoute
+  '/projetos/mori': typeof ProjetosMoriRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/experiencia': typeof ExperienciaRoute
   '/projetos/dynamarket': typeof ProjetosDynamarketRoute
+  '/projetos/mori': typeof ProjetosMoriRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/experiencia' | '/projetos/dynamarket'
+  fullPaths: '/' | '/experiencia' | '/projetos/dynamarket' | '/projetos/mori'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/experiencia' | '/projetos/dynamarket'
-  id: '__root__' | '/' | '/experiencia' | '/projetos/dynamarket'
+  to: '/' | '/experiencia' | '/projetos/dynamarket' | '/projetos/mori'
+  id:
+    | '__root__'
+    | '/'
+    | '/experiencia'
+    | '/projetos/dynamarket'
+    | '/projetos/mori'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ExperienciaRoute: typeof ExperienciaRoute
   ProjetosDynamarketRoute: typeof ProjetosDynamarketRoute
+  ProjetosMoriRoute: typeof ProjetosMoriRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +97,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjetosDynamarketRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projetos/mori': {
+      id: '/projetos/mori'
+      path: '/projetos/mori'
+      fullPath: '/projetos/mori'
+      preLoaderRoute: typeof ProjetosMoriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +111,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ExperienciaRoute: ExperienciaRoute,
   ProjetosDynamarketRoute: ProjetosDynamarketRoute,
+  ProjetosMoriRoute: ProjetosMoriRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
