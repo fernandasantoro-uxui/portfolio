@@ -765,16 +765,26 @@ a.chrono-entry:hover strong { color: var(--orange); }
 .case-lightbox {
   width: 100vw;
   max-width: 100vw;
-  height: 100vh;
-  max-height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
   margin: 0;
-  padding: 64px clamp(12px, 4vw, 48px) 48px;
+  padding: 60px clamp(12px, 3vw, 40px) clamp(12px, 3vh, 32px);
   border: 0;
-  background: rgb(20 20 20 / 0.96);
-  overflow: auto;
+  background: #141414;
+  overflow: hidden;
 }
+.case-lightbox[open] { display: flex; align-items: center; justify-content: center; }
 .case-lightbox::backdrop { background: transparent; }
-.case-lightbox img { display: block; width: 100%; max-width: 1440px; height: auto; margin: 0 auto; }
+/* A tela inteira cabe na janela, sem rolagem */
+.case-lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
 .case-lightbox-close {
   position: fixed;
   top: 14px;

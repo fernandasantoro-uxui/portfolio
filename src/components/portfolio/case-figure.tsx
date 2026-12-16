@@ -46,7 +46,7 @@ export function CaseFigure({ src, full, alt, title, caption, tall }: CaseFigureP
         <button type="button" className="case-lightbox-close" onClick={() => dialogRef.current?.close()}>
           <X /> Fechar
         </button>
-        <img src={full ?? src} alt={alt} />
+        <img src={full ?? src} alt={alt} loading="lazy" decoding="async" />
       </dialog>
     </figure>
   );
