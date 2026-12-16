@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projectCategories, projects } from "@/data/projects";
 import { profile } from "@/data/resume";
+import { slugify } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -199,17 +200,23 @@ function Index() {
                   onMouseLeave={() => setActiveYear(null)}
                   onClick={() => setActiveYear(i)}
                 >
-                  <button
-                    type="button"
+                  <Link
+                    to="/experiencia"
+                    hash={slugify(entry.items[0].o)}
                     className="chrono-year"
-                    aria-pressed={activeYear === i}
                     onFocus={() => setActiveYear(i)}
                     onBlur={() => setActiveYear(null)}
                   >
                     {entry.year}
-                  </button>
+                  </Link>
                   {entry.items.map((item) => (
-                    <div key={item.t + item.o} className="chrono-entry">
+                    <Link
+                      key={item.t + item.o}
+                      to="/experiencia"
+                      hash={slugify(item.o)}
+                      className="chrono-entry"
+                      tabIndex={-1}
+                    >
                       <strong>{item.t}</strong>
                       <span className="chrono-org">{item.o}</span>
                       <span className="chrono-period">{item.p}</span>
@@ -219,7 +226,7 @@ function Index() {
                           <p>{item.d}</p>
                         </div>
                       )}
-                    </div>
+                    </Link>
                   ))}
                 </li>
               ))}

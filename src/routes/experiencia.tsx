@@ -6,6 +6,7 @@ import { ExperienceArt } from "@/components/portfolio/decorative-shapes";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { Button } from "@/components/ui/button";
+import { slugify } from "@/lib/utils";
 import { courses, education, experiences, profile, skills, tools } from "@/data/resume";
 
 export const Route = createFileRoute("/experiencia")({
@@ -60,7 +61,7 @@ function ExperiencePage() {
             <h2 id="exp-title" className="cv-section-title">Experiência</h2>
             <ol className="timeline">
               {experiences.map((item) => (
-                <li key={item.company} className="timeline-item">
+                <li key={item.company} id={slugify(item.company)} className="timeline-item">
                   <div className="timeline-when">
                     <span>{item.period}</span>
                     <span>{item.location}</span>
@@ -108,7 +109,7 @@ function ExperiencePage() {
               <h2 className="cv-side-title">Formação</h2>
               <ul className="edu-list">
                 {education.map((item) => (
-                  <li key={item.school}>
+                  <li key={item.school} id={slugify(item.school)}>
                     <strong>{item.course}</strong>
                     <span>
                       {item.school} · {item.period}

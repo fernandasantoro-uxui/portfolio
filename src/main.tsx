@@ -11,6 +11,11 @@ const history =
 
 const router = createRouter({ routeTree, history, scrollRestoration: true });
 
+// Ao trocar de página (sem âncora), começa do topo — sem a rolagem suave do CSS.
+router.subscribe("onResolved", ({ pathChanged, toLocation }) => {
+  if (pathChanged && !toLocation.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+});
+
 declare module "@tanstack/react-router" {
   interface Register {
     router: typeof router;

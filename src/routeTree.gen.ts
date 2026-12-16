@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExperienciaRouteImport } from './routes/experiencia'
+import { Route as ProjetosDynamarketRouteImport } from './routes/projetos.dynamarket'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const ExperienciaRoute = ExperienciaRouteImport.update({
   path: '/experiencia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjetosDynamarketRoute = ProjetosDynamarketRouteImport.update({
+  id: '/projetos/dynamarket',
+  path: '/projetos/dynamarket',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/experiencia': typeof ExperienciaRoute
+  '/projetos/dynamarket': typeof ProjetosDynamarketRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/experiencia': typeof ExperienciaRoute
+  '/projetos/dynamarket': typeof ProjetosDynamarketRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/experiencia': typeof ExperienciaRoute
+  '/projetos/dynamarket': typeof ProjetosDynamarketRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/experiencia'
+  fullPaths: '/' | '/experiencia' | '/projetos/dynamarket'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/experiencia'
-  id: '__root__' | '/' | '/experiencia'
+  to: '/' | '/experiencia' | '/projetos/dynamarket'
+  id: '__root__' | '/' | '/experiencia' | '/projetos/dynamarket'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ExperienciaRoute: typeof ExperienciaRoute
+  ProjetosDynamarketRoute: typeof ProjetosDynamarketRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperienciaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projetos/dynamarket': {
+      id: '/projetos/dynamarket'
+      path: '/projetos/dynamarket'
+      fullPath: '/projetos/dynamarket'
+      preLoaderRoute: typeof ProjetosDynamarketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ExperienciaRoute: ExperienciaRoute,
+  ProjetosDynamarketRoute: ProjetosDynamarketRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

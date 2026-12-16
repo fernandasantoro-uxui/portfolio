@@ -1,11 +1,11 @@
 /**
  * Projetos do portfólio.
- * Conteúdo de EXEMPLO — substitua títulos, textos, links e cores pelos seus estudos de caso reais.
- * Para usar uma imagem de capa, coloque o arquivo em /public/projects/ e preencha `cover`
- * (ex.: cover: "/projects/fintech.jpg").
+ * O primeiro (DynaMarket) é real; os demais ainda são EXEMPLOS para substituir.
+ * Capa: importe a imagem de src/assets (como no DynaMarket) ou use um caminho em /public.
  */
 
 import type { SceneName } from "@/components/portfolio/decorative-shapes";
+import dynamarketCover from "@/assets/cases/dynamarket/executar-thumb.webp";
 
 export type ProjectCategory = "Product Design" | "UX/UI" | "SaaS B2B";
 
@@ -19,23 +19,25 @@ export type Project = {
   tags: string[];
   /** Ilustração da capa enquanto não houver imagem: "stripes" | "waves" | "dots" | "arcs" */
   scene: SceneName;
-  /** Caminho de imagem opcional em /public */
+  /** Imagem de capa opcional (import ou caminho em /public) */
   cover?: string;
-  /** Link do estudo de caso (Notion, PDF, página interna...) */
+  /** Link do estudo de caso: página interna ("/projetos/...") ou link externo */
   href?: string;
 };
 
 export const projects: Project[] = [
   {
-    id: "dashboard-financeiro",
-    title: "Dashboard financeiro que se explica sozinho",
-    client: "Plataforma SaaS de gestão",
-    category: "SaaS B2B",
-    year: "2025",
+    id: "dynamarket",
+    title: "DynaMarket: gôndolas com IA",
+    client: "Projeto conceitual · teste prático",
+    category: "Product Design",
+    year: "2026",
     summary:
-      "Redesenho do painel principal para reduzir o tempo de leitura dos indicadores e aumentar a confiança nas decisões.",
-    tags: ["Pesquisa", "Data viz", "Design System"],
+      "Dashboard que ajuda gestores de supermercado a decidir, delegar correções e acompanhar a operação com auxílio de IA.",
+    tags: ["Dashboard", "IA", "Design System"],
     scene: "stripes",
+    cover: dynamarketCover,
+    href: "/projetos/dynamarket",
   },
   {
     id: "onboarding-b2b",
