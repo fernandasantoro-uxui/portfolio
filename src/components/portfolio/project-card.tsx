@@ -30,7 +30,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </ul>
         {project.href && (
           <span className="project-more">
-            Ver estudo de caso <ArrowUpRight />
+            Acessar estudo de caso <ArrowUpRight />
           </span>
         )}
       </div>

@@ -33,14 +33,71 @@ export const Route = createFileRoute("/")({
 
 const specialties = ["Pesquisa e usabilidade", "Fluxos e jornadas", "Design System", "IA no design"];
 
-/** Cronologia montada a partir do currículo (src/data/resume.ts). */
-const chronology = [
-  { year: "2020", items: ["Bacharelado em Design Gráfico, UDESC", "UX Design, How Bootcamps"] },
-  { year: "2021", items: ["UX/UI Designer (Estágio), Nexfar"] },
-  { year: "2022", items: ["Voluntária, Ladies that UX Florianópolis"] },
-  { year: "2023", items: ["Product Designer (Estágio), Ahgora", "Acessibilidade para UX Design, TheStarter"] },
-  { year: "2025", items: ["Bacharelado em Design Gráfico, UNINTER"] },
-  { year: "2026", items: ["Designer de Serviço Educacional (Estágio), PariPassu", "Pós em UX Design and Beyond, PUCRS (previsto)"] },
+/** Trajetória montada a partir do currículo (src/data/resume.ts). */
+type ChronoItem = { t: string; o: string; p: string; k: string; d?: string };
+
+const chronology: { year: string; items: ChronoItem[] }[] = [
+  {
+    year: "2020",
+    items: [
+      { t: "Bacharelado em Design Gráfico", o: "UDESC", p: "2020 – 2024", k: "Formação" },
+      { t: "UX Design", o: "How Bootcamps", p: "2020", k: "Curso" },
+    ],
+  },
+  {
+    year: "2021",
+    items: [
+      {
+        t: "UX/UI Designer (Estágio)",
+        o: "Nexfar",
+        p: "Abr 2021 – Nov 2021",
+        k: "Trabalho",
+        d: "E-commerce B2B farmacêutico: novas funcionalidades web e mobile e uma biblioteca de componentes no Figma alinhada à WCAG.",
+      },
+    ],
+  },
+  {
+    year: "2022",
+    items: [
+      {
+        t: "Voluntária",
+        o: "Ladies that UX Florianópolis",
+        p: "Fev 2022 – Mai 2023",
+        k: "Voluntariado",
+        d: "Eventos, workshops e dinâmicas de design colaborativo sobre inclusão e diversidade de gênero na tecnologia.",
+      },
+    ],
+  },
+  {
+    year: "2023",
+    items: [
+      {
+        t: "Product Designer (Estágio)",
+        o: "Ahgora",
+        p: "Mar 2023 – Dez 2023",
+        k: "Trabalho",
+        d: "SaaS B2B de RH: redesigns de ponta a ponta, embasados em dados, entrevistas e testes de usabilidade, com KPIs pós-lançamento.",
+      },
+      { t: "Acessibilidade para UX Design", o: "TheStarter", p: "2023", k: "Curso" },
+    ],
+  },
+  {
+    year: "2025",
+    items: [{ t: "Bacharelado em Design Gráfico", o: "UNINTER", p: "2025 – 2026", k: "Formação" }],
+  },
+  {
+    year: "2026",
+    items: [
+      {
+        t: "Designer de Serviço Educacional (Estágio)",
+        o: "PariPassu",
+        p: "Fev 2026 – Set 2026",
+        k: "Trabalho",
+        d: "Modelo de trabalho no Duplo Diamante e ~35% menos tempo de produção de cada conteúdo educacional com IA generativa.",
+      },
+      { t: "Pós em UX Design and Beyond", o: "PUCRS", p: "Out 2026 – Out 2027 (previsto)", k: "Formação" },
+    ],
+  },
 ];
 
 const principles = [
@@ -60,6 +117,7 @@ const principles = [
 
 function Index() {
   const [activeCategory, setActiveCategory] = useState("Todos");
+  const [activeYear, setActiveYear] = useState<number | null>(null);
   const visibleProjects =
     activeCategory === "Todos"
       ? projects
@@ -83,10 +141,10 @@ function Index() {
             </p>
             <div className="hero-actions">
               <a href="#projetos" className="cta cta-primary">
-                Ver projetos <ArrowDown />
+                Ir para projetos <ArrowDown />
               </a>
               <Link to="/experiencia" className="cta">
-                Ver experiência <ArrowRight />
+                Acessar experiência <ArrowRight />
               </Link>
             </div>
             <ul className="specialties" aria-label="Especialidades">
@@ -105,10 +163,10 @@ function Index() {
         <section className="about-section" id="sobre" aria-labelledby="about-title">
           <div className="about-grid">
             <div className="about-side">
-              <p className="eyebrow">Sobre mim</p>
               <AboutArt className="bio-art" />
             </div>
             <div className="wall-text">
+              <p className="eyebrow">Sobre mim</p>
               <h2 id="about-title">
                 Design para fazer <span>“agora faz sentido!”</span>
               </h2>
@@ -126,17 +184,42 @@ function Index() {
 
           <div className="chronology">
             <div className="chronology-head">
-              <h3 className="list-title">Trajetória</h3>
-              <Link to="/experiencia" className="text-link">
-                Experiência completa <ArrowRight />
+              <h3 className="list-title">Minha trajetória</h3>
+              <Link to="/experiencia" className="cta cta-primary">
+                Acessar experiência completa <ArrowRight />
               </Link>
             </div>
             <ol>
-              {chronology.map((entry) => (
-                <li key={entry.year}>
-                  <span className="chrono-year">{entry.year}</span>
+              {chronology.map((entry, i) => (
+                <li
+                  key={entry.year}
+                  data-active={activeYear === i}
+                  data-dim={activeYear !== null && activeYear !== i}
+                  onMouseEnter={() => setActiveYear(i)}
+                  onMouseLeave={() => setActiveYear(null)}
+                  onClick={() => setActiveYear(i)}
+                >
+                  <button
+                    type="button"
+                    className="chrono-year"
+                    aria-pressed={activeYear === i}
+                    onFocus={() => setActiveYear(i)}
+                    onBlur={() => setActiveYear(null)}
+                  >
+                    {entry.year}
+                  </button>
                   {entry.items.map((item) => (
-                    <p key={item}>{item}</p>
+                    <div key={item.t + item.o} className="chrono-entry">
+                      <strong>{item.t}</strong>
+                      <span className="chrono-org">{item.o}</span>
+                      <span className="chrono-period">{item.p}</span>
+                      <span className="chrono-kind">{item.k}</span>
+                      {item.d && (
+                        <div className="chrono-detail">
+                          <p>{item.d}</p>
+                        </div>
+                      )}
+                    </div>
                   ))}
                 </li>
               ))}
