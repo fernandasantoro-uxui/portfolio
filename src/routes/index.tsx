@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portfólio de Fernanda Santoro: Product Design, UX/UI e SaaS B2B com clareza, personalidade e foco em experiências digitais.",
+          "Portfólio de Fernanda Santoro, UX/UI Designer: pesquisa, fluxos e interface para produtos digitais.",
       },
       { property: "og:title", content: "Fernanda Santoro — Product Designer" },
       {
@@ -131,7 +131,7 @@ function Index() {
         {/* ---------- Hero ---------- */}
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <div className="hero-text">
-            <p className="eyebrow">UX/UI Designer · Produtos digitais B2B</p>
+            <p className="eyebrow">UX/UI Designer · Produtos digitais</p>
             <h1 id="hero-title">
               Eu desenho o complexo para parecer <span>simples.</span>
             </h1>
@@ -168,7 +168,7 @@ function Index() {
             <div className="wall-text">
               <p className="eyebrow">Sobre mim</p>
               <h2 id="about-title">
-                Pesquisa, fluxos e interface para <span>produtos B2B</span>
+                Pesquisa, fluxos e interface para <span>produtos digitais</span>
               </h2>
               <p className="wall-lead">Oi, eu sou a Fernanda.</p>
               <p>{profile.summary}</p>
@@ -246,7 +246,7 @@ function Index() {
             <div>
               <p className="eyebrow">Projetos selecionados</p>
               <h2 id="projects-title">
-                Estudos de caso em <span>produtos digitais B2B</span>
+                Estudos de caso em <span>produtos digitais</span>
               </h2>
             </div>
             <p className="section-intro">
