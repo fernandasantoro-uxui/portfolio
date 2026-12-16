@@ -246,11 +246,11 @@ function Index() {
             <div>
               <p className="eyebrow">Projetos selecionados</p>
               <h2 id="projects-title">
-                Menos “complicado”. <span>Mais “quero usar”.</span>
+                Estudos de caso em <span>produtos digitais B2B</span>
               </h2>
             </div>
             <p className="section-intro">
-              Estudos de caso sobre como estratégia, pesquisa e interface podem trabalhar juntas.
+              Do problema à entrega: como pesquisa, fluxos e interface foram aplicados em cada projeto.
             </p>
           </div>
 
