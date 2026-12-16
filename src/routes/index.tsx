@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { AboutArt, HeroArt } from "@/components/portfolio/decorative-shapes";
@@ -276,13 +276,6 @@ function Index() {
             {visibleProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
-          </div>
-
-          <div className="behance-cta">
-            <p>Quer ver processos, detalhes e bastidores?</p>
-            <a href="https://www.behance.net/fernandasantoro" target="_blank" rel="noreferrer" className="text-link">
-              Explorar meu Behance <ArrowUpRight />
-            </a>
           </div>
         </section>
       </main>
