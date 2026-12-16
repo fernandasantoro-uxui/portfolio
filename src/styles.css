@@ -25,6 +25,15 @@
   --coral: #ee8f7d;
   --stone: #a3a5a0;
 
+  /* Personagem */
+  --skin: #f6d6c4;
+  --hair: #3a2a22;
+  --shirt: #ffffff;
+  --pants: #2c2e35;
+  --crochet: #ece2c9;
+  --gold: #d6a640;
+  --blush: #e58c8c;
+
   --font-display: "Inter Tight Variable", "Inter Variable", system-ui, sans-serif;
   --font-body: "Inter Variable", system-ui, sans-serif;
   --font-mark: "Courier Prime", "Courier New", monospace;
@@ -581,7 +590,6 @@ p { margin: 0; }
   right: clamp(0px, 6vw, 96px);
   bottom: 64px;
 }
-.site-footer { --leaf: #8fd18a; }
 .footer-inner { position: relative; max-width: var(--max-w); margin: 0 auto; }
 .site-footer .eyebrow { color: color-mix(in srgb, var(--paper) 75%, transparent); }
 .site-footer .eyebrow::before { background: var(--yellow); }
@@ -643,7 +651,8 @@ p { margin: 0; }
 @keyframes tile-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
 .float { animation: float 5s ease-in-out infinite; }
 .float-slow { animation: float 7s ease-in-out infinite reverse; }
-.buddy-wave { transform-box: view-box; transform-origin: 0 0; animation: wave 2.4s ease-in-out infinite; }
+.buddy-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: wave 2.4s ease-in-out infinite; }
+.sway-slow { transform-box: fill-box; transform-origin: center; animation: sway 16s ease-in-out infinite; }
 .buddy-eyes { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes wave { 0%, 100% { rotate: 0deg; } 50% { rotate: -10deg; } }
