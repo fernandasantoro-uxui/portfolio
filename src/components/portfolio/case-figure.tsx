@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { Maximize2, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 
 type CaseFigureProps = {
   src: string;
@@ -14,6 +14,13 @@ type CaseFigureProps = {
 
 export function CaseFigure({ src, full, alt, title, caption, tall }: CaseFigureProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // false: a tela inteira cabe na janela; true: tamanho real, com rolagem
+  const [actualSize, setActualSize] = useState(false);
+
+  const toggleSize = () => {
+    setActualSize((v) => !v);
+    dialogRef.current?.scrollTo({ top: 0 });
+  };
 
   return (
     <figure className="case-figure" data-tall={tall || undefined}>
@@ -38,15 +45,30 @@ export function CaseFigure({ src, full, alt, title, caption, tall }: CaseFigureP
       <dialog
         ref={dialogRef}
         className="case-lightbox"
+        data-actual={actualSize || undefined}
         aria-label={title ?? alt}
+        onClose={() => setActualSize(false)}
         onClick={(e) => {
           if (e.target === e.currentTarget) dialogRef.current?.close();
         }}
       >
-        <button type="button" className="case-lightbox-close" onClick={() => dialogRef.current?.close()}>
-          <X /> Fechar
+        <div className="case-lightbox-bar">
+          <button type="button" onClick={toggleSize}>
+            {actualSize ? <ZoomOut /> : <ZoomIn />}
+            {actualSize ? "Ajustar à tela" : "Tamanho real"}
+          </button>
+          <button type="button" onClick={() => dialogRef.current?.close()}>
+            <X /> Fechar
+          </button>
+        </div>
+        <button
+          type="button"
+          className="case-lightbox-img"
+          onClick={toggleSize}
+          aria-label={actualSize ? "Ajustar à tela" : "Ver em tamanho real"}
+        >
+          <img src={full ?? src} alt={alt} loading="lazy" decoding="async" />
         </button>
-        <img src={full ?? src} alt={alt} loading="lazy" decoding="async" />
       </dialog>
     </figure>
   );

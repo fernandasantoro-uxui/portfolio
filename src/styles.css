@@ -776,7 +776,18 @@ a.chrono-entry:hover strong { color: var(--orange); }
 .case-lightbox[open] { display: flex; align-items: center; justify-content: center; }
 .case-lightbox::backdrop { background: transparent; }
 /* A tela inteira cabe na janela, sem rolagem */
-.case-lightbox img {
+.case-lightbox-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.case-lightbox-img img {
   display: block;
   width: auto;
   height: auto;
@@ -785,10 +796,13 @@ a.chrono-entry:hover strong { color: var(--orange); }
   object-fit: contain;
   background: #fff;
 }
-.case-lightbox-close {
-  position: fixed;
-  top: 14px;
-  right: 14px;
+/* Segundo clique: tamanho real, rolando a tela */
+.case-lightbox[data-actual] { display: block; overflow: auto; }
+.case-lightbox[data-actual] .case-lightbox-img { height: auto; cursor: zoom-out; }
+.case-lightbox[data-actual] .case-lightbox-img { width: max(100%, 1000px); max-width: 1440px; margin: 0 auto; }
+.case-lightbox[data-actual] .case-lightbox-img img { width: 100%; max-width: none; max-height: none; }
+.case-lightbox-bar { position: fixed; top: 14px; right: 14px; z-index: 1; display: flex; gap: 8px; }
+.case-lightbox-bar button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -799,8 +813,8 @@ a.chrono-entry:hover strong { color: var(--orange); }
   font: 500 0.9rem var(--font-body);
   cursor: pointer;
 }
-.case-lightbox-close svg { width: 16px; height: 16px; }
-.case-lightbox-close:hover { background: var(--orange); }
+.case-lightbox-bar svg { width: 16px; height: 16px; }
+.case-lightbox-bar button:hover { background: var(--orange); }
 
 /* Telas principais */
 .case-screens {
