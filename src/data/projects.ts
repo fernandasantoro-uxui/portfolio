@@ -46,6 +46,7 @@ export const projects: Project[] = [
     title: "Mori: identidade visual",
     client: "Projeto acadêmico em equipe · UDESC",
     category: "Identidade visual",
+    year: "2023",
     summary:
       "Branding de uma editora e gráfica independente que ajuda escritores iniciantes a publicar livros de terror e suspense.",
     tags: ["Branding", "Estratégia de marca", "Aplicações"],

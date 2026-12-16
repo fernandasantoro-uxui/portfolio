@@ -162,7 +162,7 @@ function MoriCase() {
           <Link to="/" hash="projetos" className="case-back">
             <ArrowLeft /> Projetos
           </Link>
-          <p className="eyebrow">Projeto acadêmico · Identidade visual · Branding</p>
+          <p className="eyebrow">Projeto acadêmico · 2023 · Identidade visual · Branding</p>
           <h1 id="case-title">
             Editora Mori: <span>make the terror</span>
           </h1>
