@@ -1,12 +1,15 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Linkedin, Mail } from "lucide-react";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
-import { Bloom, BloomTile, Dots, Meadow, Stripes } from "@/components/portfolio/decorative-shapes";
+import { HeroScene, ResearchScene } from "@/components/portfolio/decorative-shapes";
+import { SiteFooter } from "@/components/portfolio/site-footer";
+import { SiteHeader } from "@/components/portfolio/site-header";
 import { ProjectCard } from "@/components/portfolio/project-card";
 import { Button } from "@/components/ui/button";
 import { projectCategories, projects } from "@/data/projects";
+import { experiences, profile } from "@/data/resume";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,7 +32,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const specialties = ["Product Design", "UX/UI", "SaaS B2B", "Design Systems"];
+const specialties = ["Pesquisa e usabilidade", "Fluxos e jornadas", "Design System", "IA no design"];
 
 const principles = [
   {
@@ -58,28 +61,19 @@ function Index() {
 
   return (
     <div className="portfolio-shell">
-      <header className="site-header">
-        <a href="#inicio" className="brand-mark" aria-label="Fernanda Santoro — início">
-          fernanda santoro
-        </a>
-        <nav className="main-nav" aria-label="Navegação principal">
-          <a href="#sobre">Sobre</a>
-          <a href="#projetos">Projetos</a>
-          <a href="#contato">Contato</a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main>
         {/* ---------- Hero ---------- */}
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <div className="hero-text">
-            <p className="eyebrow">Product Designer · UX/UI · SaaS B2B</p>
+            <p className="eyebrow">UX/UI Designer · Produtos digitais B2B</p>
             <h1 id="hero-title">
               Eu desenho o complexo para parecer <span>simples.</span>
             </h1>
             <p className="hero-lead">
-              Sou a Fernanda Santoro. Transformo produtos digitais complexos em experiências claras,
-              úteis e com personalidade.
+              Sou a Fernanda Santoro, UX/UI Designer com experiência em produtos digitais B2B — RH,
+              farmacêutico e educação.
             </p>
             <div className="hero-actions">
               <Button asChild variant="primary" size="xl">
@@ -88,7 +82,7 @@ function Index() {
                 </a>
               </Button>
               <Button asChild variant="outline" size="xl">
-                <a href="#contato">Vamos conversar</a>
+                <Link to="/experiencia">Ver experiência</Link>
               </Button>
             </div>
             <ul className="specialties" aria-label="Especialidades">
@@ -99,18 +93,9 @@ function Index() {
           </div>
 
           <div className="hero-art" aria-hidden="true">
-            <div className="tile tile-a"><BloomTile /></div>
-            <div className="tile tile-b"><Stripes /></div>
-            <div className="tile tile-c"><Dots /></div>
-            <div className="tile tile-d"><Meadow /></div>
-            <div className="hero-badge">
-              <strong>fernanda santoro</strong>
-              <span>portfólio 2026</span>
-            </div>
+            <HeroScene />
           </div>
         </section>
-
-        <div className="stripe-band" aria-hidden="true" />
 
         {/* ---------- Sobre ---------- */}
         <section className="about-section" id="sobre" aria-labelledby="about-title">
@@ -123,32 +108,48 @@ function Index() {
 
           <div className="about-grid">
             <div className="bio">
-              <Bloom className="bio-bloom" />
+              <ResearchScene className="bio-art" />
               <p className="bio-lead">Oi, eu sou a Fernanda.</p>
-              <p>
-                Product Designer com foco em UX/UI e produtos SaaS B2B. Meu trabalho começa na escuta e
-                ganha forma em experiências que ajudam pessoas a entender, agir e decidir com confiança.
-              </p>
-              <p>
-                Gosto de unir raciocínio estruturado e repertório visual — porque clareza e
-                personalidade podem, sim, dividir a mesma tela.
-              </p>
+              <p>{profile.summary}</p>
+              <div className="bio-highlight">
+                <strong>~35%</strong>
+                <span>
+                  menos tempo de produção de cada conteúdo educacional na PariPassu, com um prompt de IA
+                  generativa.
+                </span>
+              </div>
             </div>
 
-            <div className="principles">
-              <h3 className="principles-title">Como eu trabalho</h3>
-              <ol className="principles-list">
-                {principles.map((principle) => (
-                  <li key={principle.title}>
-                    <span className="principle-dot" style={{ background: principle.color }} />
+            <div className="career">
+              <h3 className="list-title">Por onde passei</h3>
+              <ol className="career-list">
+                {experiences.map((item) => (
+                  <li key={item.company}>
                     <div>
-                      <h4>{principle.title}</h4>
-                      <p>{principle.text}</p>
+                      <h4>{item.company}</h4>
+                      <p>{item.role}{item.context ? ` · ${item.context}` : ""}</p>
                     </div>
+                    <span>{item.period}</span>
                   </li>
                 ))}
               </ol>
+              <Link to="/experiencia" className="text-link">
+                Ver experiência completa <ArrowRight />
+              </Link>
             </div>
+          </div>
+
+          <div className="principles">
+            <h3 className="list-title">Como eu trabalho</h3>
+            <ol className="principles-list">
+              {principles.map((principle) => (
+                <li key={principle.title}>
+                  <span className="principle-dot" style={{ background: principle.color }} />
+                  <h4>{principle.title}</h4>
+                  <p>{principle.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -199,42 +200,7 @@ function Index() {
         </section>
       </main>
 
-      {/* ---------- Contato ---------- */}
-      <footer className="site-footer" id="contato">
-        <Bloom className="footer-bloom" />
-        <div className="footer-inner">
-          <p className="eyebrow">Contato</p>
-          <h2>
-            Um bom projeto começa com um <span>“e se…”</span>
-          </h2>
-          <p className="footer-lead">
-            Estou aberta a novas oportunidades e boas conversas sobre produto.
-          </p>
-          <div className="footer-actions">
-            <Button asChild variant="light" size="xl">
-              <a href="mailto:fernandabalbys@gmail.com">
-                Enviar um e-mail <Mail />
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="xl" className="btn-on-dark">
-              <a
-                href="https://www.linkedin.com/in/fernanda-santoro-2a335a1a2/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Conectar no LinkedIn <Linkedin />
-              </a>
-            </Button>
-          </div>
-          <p className="footer-email">fernandabalbys@gmail.com</p>
-        </div>
-        <div className="footer-bottom">
-          <span>Fernanda Santoro © 2026</span>
-          <a href="#inicio">
-            Voltar ao topo <ArrowRight className="footer-up-arrow" />
-          </a>
-        </div>
-      </footer>
+      <SiteFooter />
       <BackToTop />
     </div>
   );

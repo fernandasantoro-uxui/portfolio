@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { Pattern } from "@/components/portfolio/decorative-shapes";
+import { ProjectScene } from "@/components/portfolio/decorative-shapes";
 import type { Project } from "@/data/projects";
 
 type ProjectCardProps = {
@@ -16,7 +16,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         {project.cover ? (
           <img src={project.cover} alt="" loading="lazy" />
         ) : (
-          <Pattern name={project.pattern} />
+          <ProjectScene name={project.scene} />
         )}
         <span className="project-tag">{project.category}</span>
       </div>

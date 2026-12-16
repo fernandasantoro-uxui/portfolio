@@ -5,7 +5,7 @@
  * (ex.: cover: "/projects/fintech.jpg").
  */
 
-import type { PatternName } from "@/components/portfolio/decorative-shapes";
+import type { SceneName } from "@/components/portfolio/decorative-shapes";
 
 export type ProjectCategory = "Product Design" | "UX/UI" | "SaaS B2B";
 
@@ -17,8 +17,8 @@ export type Project = {
   year: string;
   summary: string;
   tags: string[];
-  /** Estampa da capa enquanto não houver imagem: "bloom" | "stripes" | "dots" | "meadow" */
-  pattern: PatternName;
+  /** Ilustração da capa enquanto não houver imagem: "chart" | "steps" | "phone" | "blocks" */
+  scene: SceneName;
   /** Caminho de imagem opcional em /public */
   cover?: string;
   /** Link do estudo de caso (Behance, Notion, página interna...) */
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     summary:
       "Redesenho do painel principal para reduzir o tempo de leitura dos indicadores e aumentar a confiança nas decisões.",
     tags: ["Pesquisa", "Data viz", "Design System"],
-    pattern: "bloom",
+    scene: "chart",
     href: "https://www.behance.net/fernandasantoro",
   },
   {
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     summary:
       "Fluxo de ativação guiado que leva novas empresas do cadastro ao primeiro valor em poucos passos.",
     tags: ["Discovery", "Fluxos", "Testes de usabilidade"],
-    pattern: "stripes",
+    scene: "steps",
     href: "https://www.behance.net/fernandasantoro",
   },
   {
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     summary:
       "Interface mobile para profissionais autônomos organizarem horários, clientes e lembretes sem fricção.",
     tags: ["Mobile", "UI", "Protótipo"],
-    pattern: "meadow",
+    scene: "phone",
     href: "https://www.behance.net/fernandasantoro",
   },
   {
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     summary:
       "Base de componentes, tokens e documentação para acelerar squads e manter consistência entre produtos.",
     tags: ["Design System", "Tokens", "Documentação"],
-    pattern: "dots",
+    scene: "blocks",
     href: "https://www.behance.net/fernandasantoro",
   },
 ];
