@@ -168,7 +168,7 @@ function Index() {
             <div className="wall-text">
               <p className="eyebrow">Sobre mim</p>
               <h2 id="about-title">
-                Design para fazer <span>“agora faz sentido!”</span>
+                Pesquisa, fluxos e interface para <span>produtos B2B</span>
               </h2>
               <p className="wall-lead">Oi, eu sou a Fernanda.</p>
               <p>{profile.summary}</p>
