@@ -1,13 +1,13 @@
 import { ArrowUp, Linkedin, Mail } from "lucide-react";
 
-import { HelloScene } from "@/components/portfolio/decorative-shapes";
+import { ContactArt } from "@/components/portfolio/decorative-shapes";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/resume";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer" id="contato">
-      <HelloScene className="footer-art" />
+      <ContactArt className="footer-art" />
       <div className="footer-inner">
         <p className="eyebrow">Contato</p>
         <h2>

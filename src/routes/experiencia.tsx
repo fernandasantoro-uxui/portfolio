@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Linkedin, Mail } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
-import { StepsScene } from "@/components/portfolio/decorative-shapes";
+import { ExperienceArt } from "@/components/portfolio/decorative-shapes";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { Button } from "@/components/ui/button";
@@ -56,7 +56,7 @@ function ExperiencePage() {
             <p className="cv-contact">{profile.email}</p>
           </div>
           <div className="cv-hero-art" aria-hidden="true">
-            <StepsScene />
+            <ExperienceArt />
           </div>
         </section>
 

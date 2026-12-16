@@ -3,7 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
-import { HeroScene, ResearchScene } from "@/components/portfolio/decorative-shapes";
+import { AboutArt, HeroArt } from "@/components/portfolio/decorative-shapes";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { ProjectCard } from "@/components/portfolio/project-card";
@@ -93,7 +93,7 @@ function Index() {
           </div>
 
           <div className="hero-art" aria-hidden="true">
-            <HeroScene />
+            <HeroArt />
           </div>
         </section>
 
@@ -108,7 +108,7 @@ function Index() {
 
           <div className="about-grid">
             <div className="bio">
-              <ResearchScene className="bio-art" />
+              <AboutArt className="bio-art" />
               <p className="bio-lead">Oi, eu sou a Fernanda.</p>
               <p>{profile.summary}</p>
               <div className="bio-highlight">

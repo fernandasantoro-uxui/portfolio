@@ -25,14 +25,6 @@
   --coral: #ee8f7d;
   --stone: #a3a5a0;
 
-  /* Personagem */
-  --skin: #f6d6c4;
-  --hair: #3a2a22;
-  --shirt: #ffffff;
-  --pants: #2c2e35;
-  --crochet: #ece2c9;
-  --gold: #d6a640;
-  --blush: #e58c8c;
 
   --font-display: "Inter Tight Variable", "Inter Variable", system-ui, sans-serif;
   --font-body: "Inter Variable", system-ui, sans-serif;
@@ -249,9 +241,9 @@ p { margin: 0; }
   margin-bottom: 20px;
 }
 .bio-art {
-  width: 180px;
+  width: 160px;
   height: auto;
-  margin: 0 0 24px -12px;
+  margin-bottom: 28px;
 }
 
 .list-title {
@@ -585,10 +577,10 @@ p { margin: 0; }
 }
 .footer-art {
   position: absolute;
-  width: clamp(260px, 32vw, 420px);
+  width: clamp(240px, 34vw, 440px);
   height: auto;
-  right: clamp(0px, 6vw, 96px);
-  bottom: 64px;
+  right: 0;
+  bottom: 72px;
 }
 .footer-inner { position: relative; max-width: var(--max-w); margin: 0 auto; }
 .site-footer .eyebrow { color: color-mix(in srgb, var(--paper) 75%, transparent); }
@@ -649,14 +641,8 @@ p { margin: 0; }
    ========================================================== */
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes tile-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
-.float { animation: float 5s ease-in-out infinite; }
-.float-slow { animation: float 7s ease-in-out infinite reverse; }
-.buddy-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: wave 2.4s ease-in-out infinite; }
-.sway-slow { transform-box: fill-box; transform-origin: center; animation: sway 16s ease-in-out infinite; }
-.buddy-eyes { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes wave { 0%, 100% { rotate: 0deg; } 50% { rotate: -10deg; } }
-@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+.drift { transform-box: fill-box; transform-origin: center; animation: drift 12s ease-in-out infinite; }
+@keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-8px, 6px); } }
 @keyframes sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -681,11 +667,7 @@ p { margin: 0; }
   .cv-hero, .cv-body { grid-template-columns: 1fr; }
   .cv-hero-art { max-width: 520px; }
   .cv-side { position: static; }
-  .footer-art { position: relative; right: auto; bottom: auto; width: 240px; margin: 0 0 24px -16px; }
-  .site-footer { display: flex; flex-direction: column; }
-  .site-footer > .footer-inner { order: 2; width: 100%; }
-  .site-footer > .footer-art { order: 1; }
-  .site-footer > .footer-bottom { order: 3; width: 100%; }
+  .footer-art { width: 150px; opacity: 0.5; }
 }
 
 @media (max-width: 560px) {

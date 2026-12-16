@@ -17,7 +17,7 @@ export type Project = {
   year: string;
   summary: string;
   tags: string[];
-  /** Ilustração da capa enquanto não houver imagem: "chart" | "steps" | "phone" | "blocks" */
+  /** Ilustração da capa enquanto não houver imagem: "stripes" | "waves" | "dots" | "arcs" */
   scene: SceneName;
   /** Caminho de imagem opcional em /public */
   cover?: string;
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     summary:
       "Redesenho do painel principal para reduzir o tempo de leitura dos indicadores e aumentar a confiança nas decisões.",
     tags: ["Pesquisa", "Data viz", "Design System"],
-    scene: "chart",
+    scene: "stripes",
     href: "https://www.behance.net/fernandasantoro",
   },
   {
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     summary:
       "Fluxo de ativação guiado que leva novas empresas do cadastro ao primeiro valor em poucos passos.",
     tags: ["Discovery", "Fluxos", "Testes de usabilidade"],
-    scene: "steps",
+    scene: "waves",
     href: "https://www.behance.net/fernandasantoro",
   },
   {
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     summary:
       "Interface mobile para profissionais autônomos organizarem horários, clientes e lembretes sem fricção.",
     tags: ["Mobile", "UI", "Protótipo"],
-    scene: "phone",
+    scene: "dots",
     href: "https://www.behance.net/fernandasantoro",
   },
   {
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     summary:
       "Base de componentes, tokens e documentação para acelerar squads e manter consistência entre produtos.",
     tags: ["Design System", "Tokens", "Documentação"],
-    scene: "blocks",
+    scene: "arcs",
     href: "https://www.behance.net/fernandasantoro",
   },
 ];
