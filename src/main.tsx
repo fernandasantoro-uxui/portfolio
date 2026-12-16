@@ -1,11 +1,15 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { RouterProvider, createRouter } from "@tanstack/react-router";
+import { RouterProvider, createMemoryHistory, createRouter } from "@tanstack/react-router";
 
 import { routeTree } from "./routeTree.gen";
 import "./styles.css";
 
-const router = createRouter({ routeTree, scrollRestoration: true });
+// Na prévia do claude.ai o endereço da página não é "/", então usamos histórico em memória.
+const history =
+  import.meta.env.VITE_ARTIFACT === "1" ? createMemoryHistory({ initialEntries: ["/"] }) : undefined;
+
+const router = createRouter({ routeTree, history, scrollRestoration: true });
 
 declare module "@tanstack/react-router" {
   interface Register {

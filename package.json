@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:artifact": "VITE_ARTIFACT=1 vite build --base ./ --outDir dist-artifact"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
