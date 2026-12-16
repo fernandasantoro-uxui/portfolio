@@ -1,41 +1,39 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { ProjectScene } from "@/components/portfolio/decorative-shapes";
+import { Easel, MuseumLabel } from "@/components/portfolio/easel";
 import type { Project } from "@/data/projects";
 
 type ProjectCardProps = {
   project: Project;
+  index: number;
 };
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, index }: ProjectCardProps) {
   const external = project.href?.startsWith("http");
+  const number = String(index + 1).padStart(2, "0");
 
   const content = (
     <>
-      <div className="project-cover">
-        {project.cover ? (
-          <img src={project.cover} alt="" loading="lazy" />
-        ) : (
-          <ProjectScene name={project.scene} />
-        )}
-        <span className="project-tag">{project.category}</span>
-      </div>
-      <div className="project-body">
-        <div className="project-title-row">
-          <h3>{project.title}</h3>
-          <span className="project-arrow" aria-hidden="true">
-            <ArrowUpRight />
-          </span>
-        </div>
+      <Easel>
+        {project.cover ? <img src={project.cover} alt="" loading="lazy" /> : <ProjectScene name={project.scene} />}
+      </Easel>
+      <div className="project-label">
+        <MuseumLabel
+          number={number}
+          title={project.title}
+          year={project.year}
+          lines={[
+            project.client,
+            <em key="t">{project.tags.join(", ")}</em>,
+          ]}
+        />
         <p className="project-summary">{project.summary}</p>
-        <p className="project-meta">
-          {project.client} · {project.year}
-        </p>
-        <ul className="project-tags" aria-label="Competências">
-          {project.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
+        {project.href && (
+          <span className="project-more">
+            Ver estudo de caso <ArrowUpRight />
+          </span>
+        )}
       </div>
     </>
   );
@@ -46,6 +44,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <a
           href={project.href}
           className="project-link"
+          aria-label={`${project.title} — ver estudo de caso`}
           {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
         >
           {content}

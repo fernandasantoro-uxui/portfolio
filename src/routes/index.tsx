@@ -4,12 +4,12 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { AboutArt, HeroArt } from "@/components/portfolio/decorative-shapes";
+import { Easel, MuseumLabel } from "@/components/portfolio/easel";
+import { ProjectCard } from "@/components/portfolio/project-card";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
-import { ProjectCard } from "@/components/portfolio/project-card";
-import { Button } from "@/components/ui/button";
 import { projectCategories, projects } from "@/data/projects";
-import { experiences, profile } from "@/data/resume";
+import { profile } from "@/data/resume";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,21 +32,34 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const specialties = ["Pesquisa e usabilidade", "Fluxos e jornadas", "Design System", "IA no design"];
+/** Ficha técnica da "exposição" no topo da página. */
+const exhibitionFacts = [
+  { label: "Artista", value: "Fernanda Santoro, UX/UI Designer" },
+  { label: "Período", value: "2021 – 2026" },
+  { label: "Técnica", value: "Pesquisa, fluxos, interface e design system" },
+  { label: "Território", value: "Produtos digitais B2B — RH, farmacêutico e educação" },
+];
+
+/** Cronologia montada a partir do currículo (src/data/resume.ts). */
+const chronology = [
+  { year: "2020", items: ["Bacharelado em Design Gráfico, UDESC", "UX Design, How Bootcamps"] },
+  { year: "2021", items: ["UX/UI Designer (Estágio), Nexfar"] },
+  { year: "2022", items: ["Voluntária, Ladies that UX Florianópolis"] },
+  { year: "2023", items: ["Product Designer (Estágio), Ahgora", "Acessibilidade para UX Design, TheStarter"] },
+  { year: "2025", items: ["Bacharelado em Design Gráfico, UNINTER"] },
+  { year: "2026", items: ["Designer de Serviço Educacional (Estágio), PariPassu", "Pós em UX Design and Beyond, PUCRS (previsto)"] },
+];
 
 const principles = [
   {
-    color: "var(--orange)",
     title: "Entender antes de desenhar",
     text: "Contexto, escuta e boas perguntas para encontrar o problema que realmente importa.",
   },
   {
-    color: "var(--teal)",
     title: "Dar forma à complexidade",
     text: "Fluxos, sistemas e interfaces que organizam informação sem apagar a personalidade.",
   },
   {
-    color: "var(--yellow)",
     title: "Testar, lapidar, simplificar",
     text: "Decisões iteradas com atenção aos detalhes e ao que faz sentido para quem usa.",
   },
@@ -64,52 +77,65 @@ function Index() {
       <SiteHeader />
 
       <main>
-        {/* ---------- Hero ---------- */}
+        {/* ---------- Parede de entrada ---------- */}
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <div className="hero-text">
-            <p className="eyebrow">UX/UI Designer · Produtos digitais B2B</p>
+            <p className="eyebrow">Exposição permanente</p>
             <h1 id="hero-title">
-              Eu desenho o complexo para parecer <span>simples.</span>
+              O complexo,
+              <br />
+              simples.
             </h1>
             <p className="hero-lead">
-              Sou a Fernanda Santoro, UX/UI Designer com experiência em produtos digitais B2B — RH,
-              farmacêutico e educação.
+              Eu desenho o complexo para parecer simples. Uma mostra dos trabalhos de Fernanda Santoro
+              em produtos digitais B2B.
             </p>
-            <div className="hero-actions">
-              <Button asChild variant="primary" size="xl">
-                <a href="#projetos">
-                  Ver projetos <ArrowDown />
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="xl">
-                <Link to="/experiencia">Ver experiência</Link>
-              </Button>
-            </div>
-            <ul className="specialties" aria-label="Especialidades">
-              {specialties.map((item) => (
-                <li key={item}>{item}</li>
+
+            <dl className="facts">
+              {exhibitionFacts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
+
+            <div className="hero-actions">
+              <a href="#acervo" className="cta cta-primary">
+                Visitar o acervo <ArrowDown />
+              </a>
+              <Link to="/experiencia" className="cta">
+                Ver catálogo <ArrowRight />
+              </Link>
+            </div>
           </div>
 
-          <div className="hero-art" aria-hidden="true">
-            <HeroArt />
-          </div>
+          <figure className="hero-art">
+            <Easel>
+              <HeroArt />
+            </Easel>
+            <figcaption>
+              <MuseumLabel
+                title="O complexo, simples"
+                year="2026"
+                lines={["Linhas e formas sobre papel", <em key="c">Coleção da artista</em>]}
+              />
+            </figcaption>
+          </figure>
         </section>
 
-        {/* ---------- Sobre ---------- */}
+        {/* ---------- Texto curatorial ---------- */}
         <section className="about-section" id="sobre" aria-labelledby="about-title">
-          <div className="section-head">
-            <p className="eyebrow">Sobre mim</p>
-            <h2 id="about-title">
-              Design para fazer <span>“agora faz sentido!”</span>
-            </h2>
-          </div>
-
           <div className="about-grid">
-            <div className="bio">
+            <div className="about-side">
+              <p className="eyebrow">Texto curatorial</p>
               <AboutArt className="bio-art" />
-              <p className="bio-lead">Oi, eu sou a Fernanda.</p>
+            </div>
+            <div className="wall-text">
+              <h2 id="about-title">
+                Design para fazer <span>“agora faz sentido!”</span>
+              </h2>
+              <p className="wall-lead">Oi, eu sou a Fernanda.</p>
               <p>{profile.summary}</p>
               <div className="bio-highlight">
                 <strong>~35%</strong>
@@ -119,32 +145,33 @@ function Index() {
                 </span>
               </div>
             </div>
+          </div>
 
-            <div className="career">
-              <h3 className="list-title">Por onde passei</h3>
-              <ol className="career-list">
-                {experiences.map((item) => (
-                  <li key={item.company}>
-                    <div>
-                      <h4>{item.company}</h4>
-                      <p>{item.role}{item.context ? ` · ${item.context}` : ""}</p>
-                    </div>
-                    <span>{item.period}</span>
-                  </li>
-                ))}
-              </ol>
+          <div className="chronology">
+            <div className="chronology-head">
+              <h3 className="list-title">Cronologia</h3>
               <Link to="/experiencia" className="text-link">
-                Ver experiência completa <ArrowRight />
+                Experiência completa <ArrowRight />
               </Link>
             </div>
+            <ol>
+              {chronology.map((entry) => (
+                <li key={entry.year}>
+                  <span className="chrono-year">{entry.year}</span>
+                  {entry.items.map((item) => (
+                    <p key={item}>{item}</p>
+                  ))}
+                </li>
+              ))}
+            </ol>
           </div>
 
           <div className="principles">
-            <h3 className="list-title">Como eu trabalho</h3>
+            <h3 className="list-title">Método</h3>
             <ol className="principles-list">
-              {principles.map((principle) => (
+              {principles.map((principle, i) => (
                 <li key={principle.title}>
-                  <span className="principle-dot" style={{ background: principle.color }} />
+                  <span className="principle-num">{["I", "II", "III"][i]}</span>
                   <h4>{principle.title}</h4>
                   <p>{principle.text}</p>
                 </li>
@@ -153,11 +180,11 @@ function Index() {
           </div>
         </section>
 
-        {/* ---------- Projetos ---------- */}
-        <section className="projects-section" id="projetos" aria-labelledby="projects-title">
+        {/* ---------- Acervo ---------- */}
+        <section className="projects-section" id="acervo" aria-labelledby="projects-title">
           <div className="projects-head">
-            <div className="section-head">
-              <p className="eyebrow">Projetos selecionados</p>
+            <div>
+              <p className="eyebrow">Acervo</p>
               <h2 id="projects-title">
                 Menos “complicado”. <span>Mais “quero usar”.</span>
               </h2>
@@ -168,7 +195,7 @@ function Index() {
           </div>
 
           <div className="project-toolbar">
-            <div className="project-filters" role="group" aria-label="Filtrar projetos por categoria">
+            <div className="project-filters" role="group" aria-label="Filtrar obras por categoria">
               {projectCategories.map((category) => (
                 <button
                   key={category}
@@ -176,24 +203,24 @@ function Index() {
                   aria-pressed={activeCategory === category}
                   onClick={() => setActiveCategory(category)}
                 >
-                  {category}
+                  {category === "Todos" ? "Todas as obras" : category}
                 </button>
               ))}
             </div>
             <span className="project-count">
-              {visibleProjects.length} {visibleProjects.length === 1 ? "projeto" : "projetos"}
+              {visibleProjects.length} {visibleProjects.length === 1 ? "obra" : "obras"}
             </span>
           </div>
 
           <div className="projects-grid" aria-live="polite">
-            {visibleProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+            {visibleProjects.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </div>
 
           <div className="behance-cta">
             <p>Quer ver processos, detalhes e bastidores?</p>
-            <a href="https://www.behance.net/fernandasantoro" target="_blank" rel="noreferrer">
+            <a href="https://www.behance.net/fernandasantoro" target="_blank" rel="noreferrer" className="text-link">
               Explorar meu Behance <ArrowUpRight />
             </a>
           </div>

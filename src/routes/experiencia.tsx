@@ -3,6 +3,7 @@ import { ArrowUpRight, Linkedin, Mail } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { ExperienceArt } from "@/components/portfolio/decorative-shapes";
+import { Easel, MuseumLabel } from "@/components/portfolio/easel";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { Button } from "@/components/ui/button";
@@ -30,7 +31,7 @@ function ExperiencePage() {
       <main>
         <section className="cv-hero" aria-labelledby="cv-title">
           <div className="cv-hero-text">
-            <p className="eyebrow">Experiência</p>
+            <p className="eyebrow">Catálogo · Experiência</p>
             <h1 id="cv-title">
               {profile.name}
               <span>{profile.title}</span>
@@ -55,9 +56,14 @@ function ExperiencePage() {
             </div>
             <p className="cv-contact">{profile.email}</p>
           </div>
-          <div className="cv-hero-art" aria-hidden="true">
-            <ExperienceArt />
-          </div>
+          <figure className="cv-hero-art">
+            <Easel>
+              <ExperienceArt />
+            </Easel>
+            <figcaption>
+              <MuseumLabel title="Percurso" year="2020 – 2026" lines={["Pesquisa, fluxos, interface e sistemas", "Coleção da artista"]} />
+            </figcaption>
+          </figure>
         </section>
 
         <div className="cv-body">
