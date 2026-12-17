@@ -20,18 +20,28 @@ npm run preview
 
 Os arquivos finais ficam em `dist/` (pode publicar em Vercel, Netlify, GitHub Pages etc.).
 
+## Publicar na Vercel (grátis)
+
+1. Em https://vercel.com, entre com a conta do GitHub.
+2. **Add New → Project** e importe este repositório.
+3. Não precisa mudar nada: o `vercel.json` já define o build (`npm run build`), a pasta `dist` e o redirecionamento das páginas (`/experiencia`, `/projetos/...`) para o app.
+4. Cada `git push` na branch principal publica uma nova versão.
+
+Link direto para o modo recrutador: `https://SEU-DOMINIO/?modo=recrutador`
+
 ## Onde editar
 
 | O quê | Arquivo |
 | --- | --- |
 | Textos e estrutura da home | `src/routes/index.tsx` |
-| Projetos (títulos, textos, links, cores, capas) | `src/data/projects.ts` |
+| Currículo (experiências, formação, competências) | `src/data/resume.ts` |
+| Projetos e resumos dos cases | `src/data/projects.ts` |
+| Páginas dos cases | `src/routes/projetos.dynamarket.tsx`, `src/routes/projetos.mori.tsx` |
+| Modo recrutador | `src/components/portfolio/recruiter-summary.tsx`, `src/lib/recruiter-mode.tsx` |
+| Cabeçalho e menu do celular | `src/components/portfolio/site-header.tsx` |
 | Cores, fontes e todo o visual | `src/styles.css` (tokens no topo, em `:root`) |
-| Card de projeto | `src/components/portfolio/project-card.tsx` |
-| Flor e brilho decorativos | `src/components/portfolio/decorative-shapes.tsx` |
-| Botão "voltar ao topo" | `src/components/portfolio/back-to-top.tsx` |
-| Botão (variantes `pop`, `paper`...) | `src/components/ui/button.tsx` |
+| Currículo em PDF para download | `public/Fernanda_Santoro_UXUI_Designer.pdf` |
 
-**Capas de projeto:** coloque imagens em `public/projects/` e preencha `cover: "/projects/nome.jpg"` no projeto.
+**Imagens dos cases:** ficam em `src/assets/cases/<case>/` e são importadas nas páginas.
 
-**Novas páginas:** crie um arquivo em `src/routes/` (ex.: `src/routes/projetos.$id.tsx`) — a rota é gerada automaticamente.
+**Novas páginas:** crie um arquivo em `src/routes/` (ex.: `src/routes/projetos.novo-case.tsx`) — a rota é gerada automaticamente.
