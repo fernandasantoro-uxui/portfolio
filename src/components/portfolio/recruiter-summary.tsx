@@ -151,8 +151,8 @@ export function RecruiterSummary() {
           </p>
           <ProfileFacts />
           <p className="rec-pitch">
-            Parto de entrevistas e dados de uso para desenhar fluxos, protótipos e interfaces, junto com Produto,
-            Negócios e Engenharia até o handoff. Uso IA no processo de design.
+            Sou uma profissional orientada por dados e utilizo de técnicas de research e IA para desenhar fluxos,
+            protótipos e interfaces no Figma, trabalhando junto com Produto, Negócios e Engenharia até o handoff.
           </p>
           <div className="rec-actions" id="contato">
             <div className="rec-buttons">
