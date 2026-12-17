@@ -7,7 +7,6 @@ import { CaseBrief } from "@/components/portfolio/recruiter-summary";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projects } from "@/data/projects";
-import { useRecruiterMode } from "@/lib/recruiter-mode";
 
 import analisar from "@/assets/cases/dynamarket/analisar.webp";
 import analisarThumb from "@/assets/cases/dynamarket/analisar-thumb.webp";
@@ -42,24 +41,6 @@ export const Route = createFileRoute("/projetos/dynamarket")({
   component: DynaMarketCase,
 });
 
-const overview = [
-  {
-    label: "Problema",
-    text: "O repositor em conjunto com a IA encontra problemas nas gôndolas, mas o gestor precisa decidir rápido sobre cada alerta, delegar a correção e saber se ela foi feita.",
-  },
-  {
-    label: "Solução",
-    text: "Um dashboard web com uma central de pendências para executar, uma visão para analisar e a hierarquia unidade → setor para investigar.",
-  },
-  {
-    label: "Meu papel",
-    text: "Product Designer solo: fluxos, arquitetura, interface, design system, UX writing e plano de pesquisa e testes.",
-  },
-  {
-    label: "Escopo",
-    text: "Projeto conceitual a partir de um teste prático. 17 telas, 27 componentes de tela e card e 39 tokens no Figma.",
-  },
-];
 
 const mainScreens = [
   { src: executarThumb, full: executar, label: "Pendências · Executar" },
@@ -139,8 +120,6 @@ function CaseSectionHead({ eyebrow, title, id }: { eyebrow: string; title: strin
 const brief = projects.find((p) => p.id === "dynamarket")?.brief;
 
 function DynaMarketCase() {
-  const { recruiter } = useRecruiterMode();
-
   return (
     <div className="portfolio-shell">
       <SiteHeader />
@@ -160,16 +139,8 @@ function DynaMarketCase() {
             auxílio de IA.
           </p>
 
-          {recruiter && brief && <CaseBrief brief={brief} />}
+          {brief && <CaseBrief brief={brief} />}
 
-          <dl className="case-overview">
-            {overview.map((item) => (
-              <div key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>{item.text}</dd>
-              </div>
-            ))}
-          </dl>
 
           <p className="case-challenge">
             <strong>O desafio:</strong> colocar as decisões do gestor a poucos cliques, sem esconder os dados que ele

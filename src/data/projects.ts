@@ -1,6 +1,6 @@
 /**
  * Projetos do portfólio.
- * Os dois primeiros (DynaMarket e Mori) são reais; os demais ainda são EXEMPLOS para substituir.
+ * Para adicionar um case: crie a página em src/routes/projetos.<id>.tsx e um item aqui.
  * Capa: importe a imagem de src/assets (como no DynaMarket) ou use um caminho em /public.
  */
 
@@ -8,7 +8,7 @@ import type { SceneName } from "@/components/portfolio/decorative-shapes";
 import dynamarketCover from "@/assets/cases/dynamarket/executar-thumb.webp";
 import moriCover from "@/assets/cases/mori/papelaria-geral-thumb.webp";
 
-export type ProjectCategory = "Product Design" | "UX/UI" | "Identidade visual" | "SaaS B2B";
+export type ProjectCategory = "Product Design" | "UX/UI" | "Identidade visual";
 
 export type Project = {
   id: string;
@@ -75,45 +75,13 @@ export const projects: Project[] = [
     cover: moriCover,
     href: "/projetos/mori",
     brief: {
-      papel: "Projeto em trio na UDESC, da conceituação às aplicações: estratégia, logo, cores, tipografia, grafismo e peças.",
+      papel:
+        "Projeto em trio com Ana Julia D. da Rosa e Julia Werner (Prática Projetual V, UDESC), da conceituação às aplicações: estratégia, logo, cores, tipografia, grafismo e peças.",
       problema: "Escritores iniciantes de terror e suspense têm dificuldade de publicar, ainda mais em baixas tiragens.",
       solucao: "Marca para uma editora que também é gráfica: sombria, mas acolhedora, com o conceito “make the terror”.",
       entrega: "Estratégia de marca, identidade visual completa e 15 aplicações impressas e digitais.",
       leitura: "3 min",
     },
-  },
-  {
-    id: "onboarding-b2b",
-    title: "Onboarding sem manual de 40 páginas",
-    client: "Ferramenta de RH",
-    category: "Product Design",
-    year: "2025",
-    summary:
-      "Fluxo de ativação guiado que leva novas empresas do cadastro ao primeiro valor em poucos passos.",
-    tags: ["Discovery", "Fluxos", "Testes de usabilidade"],
-    scene: "waves",
-  },
-  {
-    id: "app-agendamentos",
-    title: "Agenda que cabe no bolso de quem atende",
-    client: "App de agendamentos",
-    category: "UX/UI",
-    year: "2024",
-    summary:
-      "Interface mobile para profissionais autônomos organizarem horários, clientes e lembretes sem fricção.",
-    tags: ["Mobile", "UI", "Protótipo"],
-    scene: "dots",
-  },
-  {
-    id: "design-system",
-    title: "Um design system para falar a mesma língua",
-    client: "Suíte de produtos B2B",
-    category: "SaaS B2B",
-    year: "2024",
-    summary:
-      "Base de componentes, tokens e documentação para acelerar squads e manter consistência entre produtos.",
-    tags: ["Design System", "Tokens", "Documentação"],
-    scene: "arcs",
   },
 ];
 

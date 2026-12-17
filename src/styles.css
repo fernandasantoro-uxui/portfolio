@@ -1191,7 +1191,13 @@ a.chrono-entry:hover strong { color: var(--orange); }
 }
 .rec-exit svg { width: 15px; height: 15px; }
 
-/* Resumo de 30 s no topo dos cases */
+/* Informações do resumo também no portfólio completo */
+.hero-text .rec-facts { margin-top: 18px; }
+.cv-hero-text .rec-facts { margin: 14px 0 18px; }
+.about-proofs { margin-top: 28px; }
+.about-proofs li { background: var(--wall); }
+
+/* Resumo no topo dos cases */
 .case-brief { margin-top: clamp(28px, 4vw, 40px); padding: clamp(18px, 2.5vw, 26px); background: var(--ink); color: var(--wall); }
 .case-brief-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-bottom: 14px; }
 .case-brief-title span { font-family: var(--font-body); font-size: 0.85rem; font-weight: 400; opacity: 0.7; }

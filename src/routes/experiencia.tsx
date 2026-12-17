@@ -4,6 +4,7 @@ import { Linkedin, Mail } from "lucide-react";
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { ExperienceArt } from "@/components/portfolio/decorative-shapes";
 import { SiteFooter } from "@/components/portfolio/site-footer";
+import { CvButton, ProfileFacts } from "@/components/portfolio/recruiter-summary";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { Button } from "@/components/ui/button";
 import { slugify } from "@/lib/utils";
@@ -34,11 +35,13 @@ function ExperiencePage() {
             <p className="eyebrow">Experiência</p>
             <h1 id="cv-title">
               {profile.name}
-              <span>{profile.title}</span>
+              <span>{profile.title} · Júnior/Pleno</span>
             </h1>
+            <ProfileFacts />
             <p className="cv-summary">{profile.summary}</p>
             <div className="hero-actions">
-              <Button asChild variant="primary" size="lg">
+              <CvButton />
+              <Button asChild variant="outline" size="lg">
                 <a href={profile.linkedin} target="_blank" rel="noreferrer">
                   LinkedIn <Linkedin />
                 </a>

@@ -7,7 +7,6 @@ import { CaseBrief } from "@/components/portfolio/recruiter-summary";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projects } from "@/data/projects";
-import { useRecruiterMode } from "@/lib/recruiter-mode";
 
 import capa from "@/assets/cases/mori/capa.webp";
 import slogan from "@/assets/cases/mori/slogan.gif";
@@ -34,24 +33,6 @@ export const Route = createFileRoute("/projetos/mori")({
   component: MoriCase,
 });
 
-const overview = [
-  {
-    label: "Problema",
-    text: "Escritores que estão começando têm dificuldade de publicar livros de terror e suspense, ainda mais em baixas tiragens e no meio físico.",
-  },
-  {
-    label: "Solução",
-    text: "Uma editora que também atua como gráfica, com uma marca sombria, mas acolhedora, que convida o autor iniciante a publicar.",
-  },
-  {
-    label: "Equipe",
-    text: "Projeto em trio com Ana Julia D. da Rosa e Julia Werner, da conceituação às aplicações.",
-  },
-  {
-    label: "Escopo",
-    text: "Disciplina Prática Projetual V (UDESC): estratégia de marca, logo, cores, tipografia, grafismo, animações e aplicações.",
-  },
-];
 
 const services = [
   "Projetos gráficos e editoração",
@@ -157,8 +138,6 @@ function Swatch({ color }: { color: Color }) {
 const brief = projects.find((p) => p.id === "mori")?.brief;
 
 function MoriCase() {
-  const { recruiter } = useRecruiterMode();
-
   return (
     <div className="portfolio-shell">
       <SiteHeader />
@@ -178,16 +157,8 @@ function MoriCase() {
             livros de terror e suspense.
           </p>
 
-          {recruiter && brief && <CaseBrief brief={brief} />}
+          {brief && <CaseBrief brief={brief} />}
 
-          <dl className="case-overview">
-            {overview.map((item) => (
-              <div key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>{item.text}</dd>
-              </div>
-            ))}
-          </dl>
 
           <p className="case-challenge">
             <strong>O desafio:</strong> uma marca tenebrosa e memorável que não afaste quem está publicando pela

@@ -32,6 +32,31 @@ const proofs = [
 const skills = ["Pesquisa e usabilidade", "Fluxos e jornadas", "Prototipação e UI", "Design System", "Acessibilidade", "IA no design"];
 const mainTools = ["Figma", "Claude Code", "Metabase", "Clarity", "Hotjar", "Jira"];
 
+export function ProofList({ className = "rec-proofs" }: { className?: string }) {
+  return (
+    <ul className={className} aria-label="Resultados">
+      {proofs.map((p) => (
+        <li key={p.where}>
+          <strong>{p.big}</strong>
+          <p>{p.text}</p>
+          <span>{p.where}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function ProfileFacts() {
+  return (
+    <ul className="rec-facts">
+      <li>
+        <MapPin /> Florianópolis, SC
+      </li>
+      <li className="rec-open">Aberta a novas oportunidades</li>
+    </ul>
+  );
+}
+
 export function CvButton({ className = "cta cta-primary" }: { className?: string }) {
   const [note, setNote] = useState(false);
   return (
@@ -82,7 +107,7 @@ function CopyEmail() {
   );
 }
 
-/** Bloco "Resumo em 30 s" no topo de cada case, visível no modo recrutador */
+/** Bloco de resumo no topo de cada case */
 export function CaseBrief({ brief }: { brief: ProjectBrief }) {
   const rows: [string, string | undefined][] = [
     ["Meu papel", brief.papel],
@@ -94,7 +119,7 @@ export function CaseBrief({ brief }: { brief: ProjectBrief }) {
   return (
     <aside className="case-brief" aria-label="Resumo em 30 segundos">
       <p className="case-brief-title">
-        Resumo em 30 s <span>· case completo abaixo, {brief.leitura} de leitura</span>
+        Resumo <span>· case completo abaixo, {brief.leitura} de leitura</span>
       </p>
       <dl>
         {rows
@@ -126,12 +151,7 @@ export function RecruiterSummary() {
           <p className="rec-role">
             {profile.title} <span>Júnior/Pleno</span>
           </p>
-          <ul className="rec-facts">
-            <li>
-              <MapPin /> Florianópolis, SC
-            </li>
-            <li className="rec-open">Aberta a novas oportunidades</li>
-          </ul>
+          <ProfileFacts />
           <p className="rec-pitch">
             Parto de entrevistas e dados de uso para desenhar fluxos, protótipos e interfaces, junto com Produto,
             Negócios e Engenharia até o handoff. Uso IA no processo de design.
@@ -145,15 +165,7 @@ export function RecruiterSummary() {
           </div>
         </div>
 
-        <ul className="rec-proofs" aria-label="Resultados">
-          {proofs.map((p) => (
-            <li key={p.where}>
-              <strong>{p.big}</strong>
-              <p>{p.text}</p>
-              <span>{p.where}</span>
-            </li>
-          ))}
-        </ul>
+        <ProofList />
       </section>
 
       {/* ---------- Cases ---------- */}

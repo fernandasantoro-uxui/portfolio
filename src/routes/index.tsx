@@ -5,7 +5,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { AboutArt, HeroArt } from "@/components/portfolio/decorative-shapes";
 import { ProjectCard } from "@/components/portfolio/project-card";
-import { RecruiterSummary } from "@/components/portfolio/recruiter-summary";
+import { CvButton, ProfileFacts, ProofList, RecruiterSummary } from "@/components/portfolio/recruiter-summary";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projectCategories, projects } from "@/data/projects";
@@ -145,7 +145,7 @@ function Index() {
         {/* ---------- Hero ---------- */}
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <div className="hero-text">
-            <p className="eyebrow">UX/UI Designer · Produtos digitais</p>
+            <p className="eyebrow">UX/UI Designer · Júnior/Pleno</p>
             <h1 id="hero-title">
               Eu desenho o complexo para parecer <span>simples.</span>
             </h1>
@@ -153,10 +153,12 @@ function Index() {
               Sou a Fernanda Santoro, UX/UI Designer com experiência em produtos digitais B2B — RH,
               farmacêutico e educação.
             </p>
+            <ProfileFacts />
             <div className="hero-actions">
               <a href="#projetos" className="cta cta-primary">
                 Ir para projetos <ArrowDown />
               </a>
+              <CvButton className="cta" />
               <Link to="/experiencia" className="cta">
                 Acessar experiência <ArrowRight />
               </Link>
@@ -186,13 +188,7 @@ function Index() {
               </h2>
               <p className="wall-lead">Oi, eu sou a Fernanda.</p>
               <p>{profile.summary}</p>
-              <div className="bio-highlight">
-                <strong>~35%</strong>
-                <span>
-                  menos tempo de produção de cada conteúdo educacional na PariPassu, com um prompt de IA
-                  generativa.
-                </span>
-              </div>
+              <ProofList className="rec-proofs about-proofs" />
             </div>
           </div>
 
