@@ -151,7 +151,7 @@ function Index() {
               Eu desenho o complexo para parecer <span>simples.</span>
             </h1>
             <p className="hero-lead">
-              Sou a Fernanda Santoro, Product Designer e UX/UI Designer com experiência em produtos digitais B2B — RH,
+              Me chamo Fernanda Santoro e sou Product Designer, com experiência em produtos digitais B2B — RH,
               farmacêutico e educação.
             </p>
             <ProfileFacts />

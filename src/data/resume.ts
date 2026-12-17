@@ -10,7 +10,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/fernanda-santoro-2a335a1a2/",
   linkedinLabel: "linkedin.com/in/fernanda-santoro-2a335a1a2",
   summary:
-    "Product Designer e UX/UI Designer com experiência em produtos digitais B2B (RH, farmacêutico e educação). Parto de entrevistas e dados de uso para desenhar fluxos, protótipos e interfaces no Figma, trabalhando junto com Produto, Negócios e Engenharia até o handoff. Estudo e aplico IA nos processos de design, como análise de dados, prototipação com Claude Code e revisão de fluxos.",
+    "Product Designer com experiência em produtos digitais B2B (RH, farmacêutico e educação). Parto de entrevistas e dados de uso para desenhar fluxos, protótipos e interfaces no Figma, trabalhando junto com Produto, Negócios e Engenharia até o handoff. Estudo e aplico IA nos processos de design, como análise de dados, prototipação com Claude Code e revisão de fluxos.",
 };
 
 export type Experience = {
