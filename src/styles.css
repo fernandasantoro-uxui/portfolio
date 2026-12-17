@@ -1198,6 +1198,9 @@ a.chrono-entry:hover strong { color: var(--orange); }
 .about-proofs { margin-top: 28px; }
 .about-proofs li { background: var(--wall); }
 
+.cv-summary + .cv-summary { margin-top: 12px; }
+.case-end-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
 /* Resumo no topo dos cases */
 .case-brief { margin-top: clamp(28px, 4vw, 40px); padding: clamp(18px, 2.5vw, 26px); background: var(--ink); color: var(--wall); }
 .case-brief-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-bottom: 14px; }
@@ -1306,4 +1309,80 @@ a.chrono-entry:hover strong { color: var(--orange); }
   .case-decisions li { grid-template-columns: 1fr; gap: 10px; }
   .decision-arrow { transform: rotate(90deg); }
   .case-figure[data-tall] .case-shot { aspect-ratio: 3 / 4; }
+}
+
+/* ==========================================================
+   Menu do celular
+   ========================================================== */
+.menu-toggle { display: none; }
+@media (max-width: 560px) {
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .menu-toggle[aria-expanded="true"] { background: var(--ink); color: var(--wall); }
+  .menu-toggle svg { width: 20px; height: 20px; }
+  .menu-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .header-end { gap: 8px; }
+  .mode-toggle { padding: 0 12px 0 8px; }
+  .site-header { position: sticky; }
+  .mobile-menu-backdrop {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    background: rgb(20 20 20 / 0.35);
+  }
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    padding: 8px 16px 20px;
+    background: var(--wall);
+    border-bottom: 1px solid var(--ink);
+    animation: rise 0.2s both;
+  }
+  .mobile-menu a {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  .mobile-menu a:last-child { border-bottom: 0; }
+  .mobile-menu a.nav-page[aria-current="page"] { color: var(--orange); }
+}
+
+/* ==========================================================
+   Minha trajetória: vertical no celular
+   ========================================================== */
+@media (max-width: 640px) {
+  .chronology ol {
+    grid-template-columns: 1fr;
+    margin: 20px 0 0 5px;
+    border-left: 1px solid var(--ink);
+  }
+  .chronology li { border-top: 0; margin-top: 0; padding: 0 0 28px 24px; cursor: default; }
+  .chronology li:last-child { padding-bottom: 4px; }
+  .chronology li::before { top: 9px; left: -6px; }
+  .chronology li[data-dim="true"] { opacity: 1; }
+  .chronology li[data-active="true"]::before { transform: none; }
+  .chronology li[data-active="true"] .chrono-year { color: var(--ink); }
+  .chrono-year { margin-bottom: 8px; cursor: default; }
+  .chrono-detail { display: block; }
+  .chronology li[data-active="true"] .chrono-detail { animation: none; }
+  .chronology li[data-active="true"] .chrono-kind { border-color: var(--line); }
 }

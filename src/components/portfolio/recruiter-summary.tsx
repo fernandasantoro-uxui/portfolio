@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, Copy, FileDown, MapPin } from "lucide-
 
 import { projects } from "@/data/projects";
 import type { ProjectBrief } from "@/data/projects";
-import { education, experiences, profile } from "@/data/resume";
+import { courses, education, experiences, profile } from "@/data/resume";
 import { useRecruiterMode } from "@/lib/recruiter-mode";
 
 /** Currículo em /public. Na prévia do claude.ai downloads são bloqueados, então avisamos. */
@@ -138,8 +138,6 @@ export function CaseBrief({ brief }: { brief: ProjectBrief }) {
 export function RecruiterSummary() {
   const { setRecruiter } = useRecruiterMode();
   const cases = projects.filter((p) => p.brief && p.href);
-  const udesc = education.find((e) => e.school === "UDESC");
-  const pos = education.find((e) => e.school === "PUCRS");
 
   return (
     <main className="rec">
@@ -225,20 +223,23 @@ export function RecruiterSummary() {
                 <time>{e.period}</time>
               </li>
             ))}
-            {udesc && (
-              <li>
-                <strong>{udesc.school}</strong>
-                <span>{udesc.course}</span>
-                <time>{udesc.period}</time>
+          </ul>
+          <h2 className="rec-h2 rec-gap">Formação e cursos</h2>
+          <ul className="rec-exp">
+            {education.map((e) => (
+              <li key={e.school}>
+                <strong>{e.school}</strong>
+                <span>{e.period.includes("previsto") ? `${e.course} · em andamento` : e.course}</span>
+                <time>{e.period.replace(" (previsto)", "")}</time>
               </li>
-            )}
-            {pos && (
-              <li>
-                <strong>{pos.school}</strong>
-                <span>{pos.course} · em andamento</span>
-                <time>{pos.period.replace(" (previsto)", "")}</time>
+            ))}
+            {courses.map((c) => (
+              <li key={c.course}>
+                <strong>{c.school}</strong>
+                <span>{c.course} · curso</span>
+                <time>{c.period}</time>
               </li>
-            )}
+            ))}
           </ul>
           <Link to="/experiencia" className="rec-link">
             Experiência completa <ArrowRight />

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
+import { CaseEnd } from "@/components/portfolio/case-end";
 import { CaseFigure } from "@/components/portfolio/case-figure";
 import { CaseBrief } from "@/components/portfolio/recruiter-summary";
 import { SiteFooter } from "@/components/portfolio/site-footer";
@@ -434,12 +435,7 @@ function MoriCase() {
           <CaseFigure src={capa} alt="Palavra mori sobre a foto desfocada de uma mão segurando um livro" />
         </div>
 
-        <nav className="case-end" aria-label="Navegação do estudo de caso">
-          <p>Obrigada pela leitura.</p>
-          <Link to="/" hash="projetos" className="cta">
-            <ArrowLeft /> Voltar aos projetos
-          </Link>
-        </nav>
+        <CaseEnd id="mori" />
       </main>
 
       <SiteFooter />

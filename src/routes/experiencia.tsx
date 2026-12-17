@@ -38,7 +38,11 @@ function ExperiencePage() {
               <span>{profile.title} · Júnior/Pleno</span>
             </h1>
             <ProfileFacts />
-            <p className="cv-summary">{profile.summary}</p>
+            {profile.summary.split(/(?<=\.)\s+/).map((sentence) => (
+              <p key={sentence} className="cv-summary">
+                {sentence}
+              </p>
+            ))}
             <div className="hero-actions">
               <Button asChild variant="primary" size="lg">
                 <a href={profile.linkedin} target="_blank" rel="noreferrer">

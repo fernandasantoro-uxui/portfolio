@@ -11,7 +11,6 @@ import { SiteHeader } from "@/components/portfolio/site-header";
 import { projectCategories, projects } from "@/data/projects";
 import { profile } from "@/data/resume";
 import { useRecruiterMode } from "@/lib/recruiter-mode";
-import { slugify } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -186,7 +185,9 @@ function Index() {
                 Estratégia, pesquisa e interface para <span>produtos digitais</span>
               </h2>
               <p className="wall-lead">Oi, eu sou a Fernanda.</p>
-              <p>{profile.summary}</p>
+              {profile.summary.split(/(?<=\.)\s+/).map((sentence) => (
+                <p key={sentence}>{sentence}</p>
+              ))}
               <ProofList className="rec-proofs about-proofs" />
             </div>
           </div>
@@ -208,23 +209,17 @@ function Index() {
                   onMouseLeave={() => setActiveYear(null)}
                   onClick={() => setActiveYear(i)}
                 >
-                  <Link
-                    to="/experiencia"
-                    hash={slugify(entry.items[0].o)}
+                  <button
+                    type="button"
                     className="chrono-year"
+                    aria-expanded={activeYear === i}
                     onFocus={() => setActiveYear(i)}
                     onBlur={() => setActiveYear(null)}
                   >
                     {entry.year}
-                  </Link>
+                  </button>
                   {entry.items.map((item) => (
-                    <Link
-                      key={item.t + item.o}
-                      to="/experiencia"
-                      hash={slugify(item.o)}
-                      className="chrono-entry"
-                      tabIndex={-1}
-                    >
+                    <div key={item.t + item.o} className="chrono-entry">
                       <strong>{item.t}</strong>
                       <span className="chrono-org">{item.o}</span>
                       <span className="chrono-period">{item.p}</span>
@@ -234,7 +229,7 @@ function Index() {
                           <p>{item.d}</p>
                         </div>
                       )}
-                    </Link>
+                    </div>
                   ))}
                 </li>
               ))}
