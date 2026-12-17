@@ -13,11 +13,11 @@ import { courses, education, experiences, profile, skills, tools } from "@/data/
 export const Route = createFileRoute("/experiencia")({
   head: () => ({
     meta: [
-      { title: "Experiência — Fernanda Santoro, UX/UI Designer" },
+      { title: "Experiência — Fernanda Santoro, Product Designer | UX/UI Designer" },
       {
         name: "description",
         content:
-          "Experiência profissional, competências, ferramentas e formação de Fernanda Santoro, UX/UI Designer.",
+          "Experiência profissional, competências, ferramentas e formação de Fernanda Santoro, Product Designer | UX/UI Designer.",
       },
     ],
   }),

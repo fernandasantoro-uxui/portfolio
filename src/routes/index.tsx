@@ -5,7 +5,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { AboutArt, HeroArt } from "@/components/portfolio/decorative-shapes";
 import { ProjectCard } from "@/components/portfolio/project-card";
-import { CvButton, ProfileFacts, ProofList, RecruiterSummary } from "@/components/portfolio/recruiter-summary";
+import { ProfileFacts, ProofList, RecruiterSummary } from "@/components/portfolio/recruiter-summary";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projectCategories, projects } from "@/data/projects";
@@ -16,13 +16,13 @@ import { slugify } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Fernanda Santoro — Product Designer" },
+      { title: "Fernanda Santoro — Product Designer | UX/UI Designer" },
       {
         name: "description",
         content:
-          "Portfólio de Fernanda Santoro, UX/UI Designer: pesquisa, fluxos e interface para produtos digitais.",
+          "Portfólio de Fernanda Santoro, Product Designer | UX/UI Designer: pesquisa, fluxos e interface para produtos digitais.",
       },
-      { property: "og:title", content: "Fernanda Santoro — Product Designer" },
+      { property: "og:title", content: "Fernanda Santoro — Product Designer | UX/UI Designer" },
       {
         property: "og:description",
         content: "Produtos digitais complexos transformados em experiências simples e memoráveis.",
@@ -145,12 +145,12 @@ function Index() {
         {/* ---------- Hero ---------- */}
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <div className="hero-text">
-            <p className="eyebrow">UX/UI Designer · Júnior/Pleno</p>
+            <p className="eyebrow">Product Designer | UX/UI Designer · Júnior/Pleno</p>
             <h1 id="hero-title">
               Eu desenho o complexo para parecer <span>simples.</span>
             </h1>
             <p className="hero-lead">
-              Sou a Fernanda Santoro, UX/UI Designer com experiência em produtos digitais B2B — RH,
+              Sou a Fernanda Santoro, Product Designer e UX/UI Designer com experiência em produtos digitais B2B — RH,
               farmacêutico e educação.
             </p>
             <ProfileFacts />
@@ -158,7 +158,6 @@ function Index() {
               <a href="#projetos" className="cta cta-primary">
                 Ir para projetos <ArrowDown />
               </a>
-              <CvButton className="cta" />
               <Link to="/experiencia" className="cta">
                 Acessar experiência <ArrowRight />
               </Link>
