@@ -5,10 +5,12 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { AboutArt, HeroArt } from "@/components/portfolio/decorative-shapes";
 import { ProjectCard } from "@/components/portfolio/project-card";
+import { RecruiterSummary } from "@/components/portfolio/recruiter-summary";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projectCategories, projects } from "@/data/projects";
 import { profile } from "@/data/resume";
+import { useRecruiterMode } from "@/lib/recruiter-mode";
 import { slugify } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -123,6 +125,17 @@ function Index() {
     activeCategory === "Todos"
       ? projects
       : projects.filter((project) => project.category === activeCategory);
+  const { recruiter } = useRecruiterMode();
+
+  if (recruiter) {
+    return (
+      <div className="portfolio-shell">
+        <SiteHeader />
+        <RecruiterSummary />
+        <BackToTop />
+      </div>
+    );
+  }
 
   return (
     <div className="portfolio-shell">

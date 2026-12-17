@@ -25,6 +25,18 @@ export type Project = {
   cover?: string;
   /** Link do estudo de caso: página interna ("/projetos/...") ou link externo */
   href?: string;
+  /** Resumo de 30 segundos, usado no modo recrutador (home e topo do case) */
+  brief?: ProjectBrief;
+};
+
+export type ProjectBrief = {
+  papel: string;
+  problema: string;
+  solucao: string;
+  entrega: string;
+  ferramentas?: string;
+  /** Tempo aproximado de leitura do case completo */
+  leitura: string;
 };
 
 export const projects: Project[] = [
@@ -40,6 +52,15 @@ export const projects: Project[] = [
     scene: "stripes",
     cover: dynamarketCover,
     href: "/projetos/dynamarket",
+    brief: {
+      papel: "Product Designer solo: fluxos, arquitetura, interface, design system, UX writing e plano de testes.",
+      problema:
+        "Gestores de supermercado recebem alertas de gôndola da IA e precisam decidir rápido, delegar a correção e saber se ela foi feita.",
+      solucao: "Dashboard web com central de pendências para executar, visão para analisar e hierarquia unidade → setor.",
+      entrega: "17 telas, design system com 39 tokens e 27 componentes, e 4 hipóteses com plano de teste.",
+      ferramentas: "Figma",
+      leitura: "6 min",
+    },
   },
   {
     id: "mori",
@@ -53,6 +74,13 @@ export const projects: Project[] = [
     scene: "dots",
     cover: moriCover,
     href: "/projetos/mori",
+    brief: {
+      papel: "Projeto em trio na UDESC, da conceituação às aplicações: estratégia, logo, cores, tipografia, grafismo e peças.",
+      problema: "Escritores iniciantes de terror e suspense têm dificuldade de publicar, ainda mais em baixas tiragens.",
+      solucao: "Marca para uma editora que também é gráfica: sombria, mas acolhedora, com o conceito “make the terror”.",
+      entrega: "Estratégia de marca, identidade visual completa e 15 aplicações impressas e digitais.",
+      leitura: "3 min",
+    },
   },
   {
     id: "onboarding-b2b",

@@ -3,8 +3,11 @@ import { ArrowLeft } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { CaseFigure } from "@/components/portfolio/case-figure";
+import { CaseBrief } from "@/components/portfolio/recruiter-summary";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
+import { projects } from "@/data/projects";
+import { useRecruiterMode } from "@/lib/recruiter-mode";
 
 import capa from "@/assets/cases/mori/capa.webp";
 import slogan from "@/assets/cases/mori/slogan.gif";
@@ -151,7 +154,11 @@ function Swatch({ color }: { color: Color }) {
   );
 }
 
+const brief = projects.find((p) => p.id === "mori")?.brief;
+
 function MoriCase() {
+  const { recruiter } = useRecruiterMode();
+
   return (
     <div className="portfolio-shell">
       <SiteHeader />
@@ -170,6 +177,8 @@ function MoriCase() {
             Branding de uma editora e gráfica independente que ajuda escritores em início de carreira a publicar seus
             livros de terror e suspense.
           </p>
+
+          {recruiter && brief && <CaseBrief brief={brief} />}
 
           <dl className="case-overview">
             {overview.map((item) => (

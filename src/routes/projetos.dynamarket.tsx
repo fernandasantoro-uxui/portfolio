@@ -3,8 +3,11 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { CaseFigure } from "@/components/portfolio/case-figure";
+import { CaseBrief } from "@/components/portfolio/recruiter-summary";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
+import { projects } from "@/data/projects";
+import { useRecruiterMode } from "@/lib/recruiter-mode";
 
 import analisar from "@/assets/cases/dynamarket/analisar.webp";
 import analisarThumb from "@/assets/cases/dynamarket/analisar-thumb.webp";
@@ -133,7 +136,11 @@ function CaseSectionHead({ eyebrow, title, id }: { eyebrow: string; title: strin
   );
 }
 
+const brief = projects.find((p) => p.id === "dynamarket")?.brief;
+
 function DynaMarketCase() {
+  const { recruiter } = useRecruiterMode();
+
   return (
     <div className="portfolio-shell">
       <SiteHeader />
@@ -152,6 +159,8 @@ function DynaMarketCase() {
             Dashboard que ajuda gestores de supermercado a decidir, delegar correções e acompanhar a operação com
             auxílio de IA.
           </p>
+
+          {recruiter && brief && <CaseBrief brief={brief} />}
 
           <dl className="case-overview">
             {overview.map((item) => (
