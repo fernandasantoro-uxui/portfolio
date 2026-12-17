@@ -157,10 +157,12 @@ export function RecruiterSummary() {
             Negócios e Engenharia até o handoff. Uso IA no processo de design.
           </p>
           <div className="rec-actions" id="contato">
-            <CvButton />
-            <a href={profile.linkedin} className="cta" target="_blank" rel="noreferrer">
-              LinkedIn <ArrowUpRight />
-            </a>
+            <div className="rec-buttons">
+              <a href={profile.linkedin} className="cta cta-primary" target="_blank" rel="noreferrer">
+                LinkedIn <ArrowUpRight />
+              </a>
+              <CvButton className="cta" />
+            </div>
             <CopyEmail />
           </div>
         </div>

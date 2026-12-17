@@ -1102,10 +1102,11 @@ a.chrono-entry:hover strong { color: var(--orange); }
 .rec-facts svg { width: 16px; height: 16px; }
 .rec-open::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #2e9b62; box-shadow: 0 0 0 3px rgb(46 155 98 / 0.2); }
 .rec-pitch { margin-top: 18px; max-width: 58ch; font-size: 1.05rem; color: var(--ink-2); }
-.rec-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
+.rec-actions { display: grid; justify-items: start; gap: 18px; margin-top: 28px; }
+.rec-buttons { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
 .rec-cv { display: inline-grid; gap: 6px; }
 .rec-cv small { max-width: 32ch; font-size: 0.8rem; color: var(--ink-2); }
-.rec-email { display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+.rec-email { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.95rem; }
 .rec-email a { color: var(--ink); }
 .rec-copy {
   display: inline-flex;

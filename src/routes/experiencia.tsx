@@ -40,12 +40,12 @@ function ExperiencePage() {
             <ProfileFacts />
             <p className="cv-summary">{profile.summary}</p>
             <div className="hero-actions">
-              <CvButton />
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="primary" size="lg">
                 <a href={profile.linkedin} target="_blank" rel="noreferrer">
                   LinkedIn <Linkedin />
                 </a>
               </Button>
+              <CvButton className="cta" />
               <Button asChild variant="outline" size="lg">
                 <a href={`mailto:${profile.email}`}>
                   E-mail <Mail />
