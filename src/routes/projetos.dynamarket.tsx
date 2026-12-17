@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { CaseEnd } from "@/components/portfolio/case-end";
 import { CaseFigure } from "@/components/portfolio/case-figure";
+import { CaseSectionHead } from "@/components/portfolio/case-section-head";
+import { MobileMore } from "@/components/portfolio/mobile-more";
 import { CaseBrief } from "@/components/portfolio/recruiter-summary";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
@@ -109,15 +111,6 @@ const hypotheses = [
   { id: "H4", title: "Quem distribui as tarefas é o encarregado", how: "conversas de 20 min com 3 a 5 pessoas do varejo" },
 ];
 
-function CaseSectionHead({ eyebrow, title, id }: { eyebrow: string; title: string; id: string }) {
-  return (
-    <header className="case-section-head">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 id={id}>{title}</h2>
-    </header>
-  );
-}
-
 const brief = projects.find((p) => p.id === "dynamarket")?.brief;
 
 function DynaMarketCase() {
@@ -156,13 +149,13 @@ function DynaMarketCase() {
         {/* ---------- Telas principais ---------- */}
         <section className="case-section" aria-labelledby="telas-title">
           <CaseSectionHead eyebrow="Visão geral" title="As telas principais em um olhar" id="telas-title" />
-          <ul className="case-screens">
+          <MobileMore className="case-screens" moreLabel="Ver mais telas">
             {mainScreens.map((screen) => (
               <li key={screen.label}>
                 <CaseFigure src={screen.src} full={screen.full} alt={`Tela ${screen.label}`} caption={screen.label} />
               </li>
             ))}
-          </ul>
+          </MobileMore>
         </section>
 
         {/* ---------- Decisões ---------- */}

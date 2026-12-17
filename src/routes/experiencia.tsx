@@ -5,6 +5,7 @@ import { BackToTop } from "@/components/portfolio/back-to-top";
 import { ExperienceArt } from "@/components/portfolio/decorative-shapes";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { CvButton, ProfileFacts } from "@/components/portfolio/recruiter-summary";
+import { MobileMore } from "@/components/portfolio/mobile-more";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { Button } from "@/components/ui/button";
 import { slugify } from "@/lib/utils";
@@ -79,11 +80,11 @@ function ExperiencePage() {
                       {item.context && <span> · {item.context}</span>}
                     </h3>
                     <p className="timeline-company">{item.company}</p>
-                    <ul>
+                    <MobileMore visible={1} moreLabel="Ver destaques">
                       {item.highlights.map((text) => (
                         <li key={text}>{text}</li>
                       ))}
-                    </ul>
+                    </MobileMore>
                   </div>
                 </li>
               ))}

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { AboutArt, HeroArt } from "@/components/portfolio/decorative-shapes";
@@ -120,6 +120,8 @@ const principles = [
 function Index() {
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [activeYear, setActiveYear] = useState<number | null>(null);
+  // No celular, cada ano abre e fecha com um toque
+  const [openYear, setOpenYear] = useState<number | null>(null);
   const visibleProjects =
     activeCategory === "Todos"
       ? projects
@@ -205,18 +207,23 @@ function Index() {
                   key={entry.year}
                   data-active={activeYear === i}
                   data-dim={activeYear !== null && activeYear !== i}
+                  data-open={openYear === i}
                   onMouseEnter={() => setActiveYear(i)}
                   onMouseLeave={() => setActiveYear(null)}
-                  onClick={() => setActiveYear(i)}
+                  onClick={() => {
+                    setActiveYear(i);
+                    setOpenYear(openYear === i ? null : i);
+                  }}
                 >
                   <button
                     type="button"
                     className="chrono-year"
-                    aria-expanded={activeYear === i}
+                    aria-expanded={openYear === i}
                     onFocus={() => setActiveYear(i)}
                     onBlur={() => setActiveYear(null)}
                   >
                     {entry.year}
+                    <ChevronDown className="chrono-chevron" aria-hidden="true" />
                   </button>
                   {entry.items.map((item) => (
                     <div key={item.t + item.o} className="chrono-entry">

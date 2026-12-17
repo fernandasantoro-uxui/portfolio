@@ -4,6 +4,8 @@ import { ArrowLeft } from "lucide-react";
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { CaseEnd } from "@/components/portfolio/case-end";
 import { CaseFigure } from "@/components/portfolio/case-figure";
+import { CaseSectionHead } from "@/components/portfolio/case-section-head";
+import { MobileMore } from "@/components/portfolio/mobile-more";
 import { CaseBrief } from "@/components/portfolio/recruiter-summary";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
@@ -103,16 +105,6 @@ const digital = [
   { name: "site-home", label: "Site · início" },
   { name: "site-servicos", label: "Site · serviços" },
 ];
-
-function CaseSectionHead({ eyebrow, title, id, intro }: { eyebrow: string; title: string; id: string; intro?: string }) {
-  return (
-    <header className="case-section-head">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 id={id}>{title}</h2>
-      {intro && <p className="case-section-intro">{intro}</p>}
-    </header>
-  );
-}
 
 function Swatch({ color }: { color: Color }) {
   return (
@@ -406,13 +398,13 @@ function MoriCase() {
             id="aplicacoes-title"
             intro="Peças impressas para uma editora que também é gráfica: papelaria, brindes, ponto de venda e o próprio livro."
           />
-          <ul className="case-screens">
+          <MobileMore className="case-screens" moreLabel="Ver mais peças">
             {printed.map((a) => (
               <li key={a.name}>
                 <CaseFigure src={thumb(a.name)} full={img(a.name)} alt={`Aplicação da marca Mori: ${a.label}`} caption={a.label} />
               </li>
             ))}
-          </ul>
+          </MobileMore>
         </section>
 
         <section className="case-section" aria-labelledby="digital-title">

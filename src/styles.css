@@ -1386,3 +1386,67 @@ a.chrono-entry:hover strong { color: var(--orange); }
   .chronology li[data-active="true"] .chrono-detail { animation: none; }
   .chronology li[data-active="true"] .chrono-kind { border-color: var(--line); }
 }
+
+/* ==========================================================
+   Menos rolagem no celular: conteúdos recolhidos
+   ========================================================== */
+.mobile-more, .chrono-chevron { display: none; }
+@media (max-width: 640px) {
+  [data-collapsed][data-visible="1"] > li:nth-child(n + 2),
+  [data-collapsed][data-visible="2"] > li:nth-child(n + 3),
+  [data-collapsed][data-visible="4"] > li:nth-child(n + 5) { display: none; }
+  .mobile-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0 16px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font: 500 0.9rem var(--font-body);
+    cursor: pointer;
+  }
+  .mobile-more svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+  .mobile-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .timeline-what .mobile-more { margin-top: 8px; min-height: 40px; padding: 0 12px; border-color: var(--line); font-size: 0.85rem; }
+
+  /* Galerias dos cases em duas colunas */
+  .case-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .case-screens figcaption { font-size: 0.8rem; }
+  .case-screens .case-zoom { display: none; }
+
+  /* Trajetória: cada ano abre com um toque */
+  .chronology li { cursor: pointer; padding-bottom: 18px; }
+  .chrono-year { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; margin-bottom: 4px; cursor: pointer; }
+  .chrono-chevron { display: block; width: 20px; height: 20px; color: var(--ink-2); transition: transform 0.2s ease; }
+  .chronology li[data-open="true"] .chrono-chevron { transform: rotate(180deg); }
+  .chronology li:not([data-open="true"]) :is(.chrono-period, .chrono-kind, .chrono-detail) { display: none; }
+  .chronology li:not([data-open="true"]) .chrono-entry + .chrono-entry { margin-top: 8px; padding-top: 8px; }
+}
+
+/* Seções dos cases recolhidas no celular */
+.section-toggle { display: none; }
+@media (max-width: 640px) {
+  .case-section { padding-top: 56px; }
+  .case-section-head { margin-bottom: 0; }
+  .case-section[data-open="true"] .case-section-head { margin-bottom: 28px; }
+  .case-section[data-open="false"] > :not(.case-section-head) { display: none; }
+  .section-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: 16px;
+    padding: 0 16px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font: 500 0.9rem var(--font-body);
+    cursor: pointer;
+  }
+  .section-toggle[aria-expanded="true"] { border-color: var(--line); }
+  .section-toggle svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+  .section-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+}
