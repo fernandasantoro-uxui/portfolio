@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><title>Avatar Fernanda Santoro — formas</title>
+<rect width="400" height="400" fill="#f6f4ef"/>
+<rect x="0" y="0" width="200" height="200" fill="#1c5a3b"/>
+<path d="M200 200 L200 20 A180 180 0 0 1 380 200 Z" fill="#e8602a"/>
+<circle cx="140" cy="260" r="60" fill="#f2b5c4"/>
+<rect x="200" y="200" width="200" height="200" fill="#141414"/>
+<text x="282" y="302" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="72" text-anchor="middle" fill="#f6f4ef" letter-spacing="-3">FS</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><title>Avatar Fernanda Santoro — retrato geométrico</title>
+<rect width="400" height="400" fill="#f2b5c4"/>
+<circle cx="200" cy="400" r="150" fill="#1c5a3b"/>
+<path d="M92 230 A108 118 0 0 1 308 230 L308 330 L92 330 Z" fill="#141414"/>
+<ellipse cx="200" cy="214" rx="78" ry="92" fill="#ece8df"/>
+<path d="M118 190 A84 92 0 0 1 286 170 Q220 172 196 132 Q170 182 118 190 Z" fill="#141414"/>
+<circle cx="276" cy="262" r="14" fill="#e8602a"/>
+<rect x="164" y="218" width="22" height="6" rx="3" fill="#141414"/>
+<rect x="214" y="218" width="22" height="6" rx="3" fill="#141414"/>
+<rect x="184" y="262" width="32" height="6" rx="3" fill="#e8602a"/>
+</svg>
