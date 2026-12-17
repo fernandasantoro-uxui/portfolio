@@ -7,6 +7,7 @@
 import type { SceneName } from "@/components/portfolio/decorative-shapes";
 import dynamarketCover from "@/assets/cases/dynamarket/executar-thumb.webp";
 import moriCover from "@/assets/cases/mori/papelaria-geral-thumb.webp";
+import cuponsCover from "@/assets/cases/cupons/capa-thumb.webp";
 
 export type ProjectCategory = "Product Design" | "UX/UI" | "Identidade visual";
 
@@ -40,6 +41,29 @@ export type ProjectBrief = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "cupons",
+    title: "Cupons B2B: um cupom, dois perfis",
+    client: "Projeto real · estágio · sob confidencialidade",
+    category: "Product Design",
+    year: "2021",
+    summary:
+      "Funcionalidade lançada para o distribuidor criar campanhas de cupom com regras de atacado e o cliente entender e usar sozinho, na web e no app.",
+    tags: ["B2B", "Web e app", "Dois perfis"],
+    scene: "stripes",
+    cover: cuponsCover,
+    href: "/projetos/cupons",
+    brief: {
+      papel:
+        "Product Designer (estágio), responsável pelo fluxo e pela interface da funcionalidade nos dois perfis, da definição ao handoff.",
+      problema:
+        "O distribuidor (perfil comercial) precisava criar campanhas com regras de atacado, e o cliente, entender e aplicar o cupom sem pedir ajuda.",
+      solucao: "Criação em duas etapas, cupons em linguagem de compra e erros que mostram tudo o que falta de uma vez.",
+      entrega: "Fluxos, interface web e mobile e especificação para a engenharia. Funcionalidade lançada.",
+      ferramentas: "Figma",
+      leitura: "4 min",
+    },
+  },
   {
     id: "dynamarket",
     title: "DynaMarket: gôndolas com IA",

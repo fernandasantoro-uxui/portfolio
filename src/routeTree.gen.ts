@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExperienciaRouteImport } from './routes/experiencia'
+import { Route as ProjetosCuponsRouteImport } from './routes/projetos.cupons'
 import { Route as ProjetosDynamarketRouteImport } from './routes/projetos.dynamarket'
 import { Route as ProjetosMoriRouteImport } from './routes/projetos.mori'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const ExperienciaRoute = ExperienciaRouteImport.update({
   id: '/experiencia',
   path: '/experiencia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosCuponsRoute = ProjetosCuponsRouteImport.update({
+  id: '/projetos/cupons',
+  path: '/projetos/cupons',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjetosDynamarketRoute = ProjetosDynamarketRouteImport.update({
@@ -38,12 +44,14 @@ const ProjetosMoriRoute = ProjetosMoriRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/experiencia': typeof ExperienciaRoute
+  '/projetos/cupons': typeof ProjetosCuponsRoute
   '/projetos/dynamarket': typeof ProjetosDynamarketRoute
   '/projetos/mori': typeof ProjetosMoriRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/experiencia': typeof ExperienciaRoute
+  '/projetos/cupons': typeof ProjetosCuponsRoute
   '/projetos/dynamarket': typeof ProjetosDynamarketRoute
   '/projetos/mori': typeof ProjetosMoriRoute
 }
@@ -51,18 +59,30 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/experiencia': typeof ExperienciaRoute
+  '/projetos/cupons': typeof ProjetosCuponsRoute
   '/projetos/dynamarket': typeof ProjetosDynamarketRoute
   '/projetos/mori': typeof ProjetosMoriRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/experiencia' | '/projetos/dynamarket' | '/projetos/mori'
+  fullPaths:
+    | '/'
+    | '/experiencia'
+    | '/projetos/cupons'
+    | '/projetos/dynamarket'
+    | '/projetos/mori'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/experiencia' | '/projetos/dynamarket' | '/projetos/mori'
+  to:
+    | '/'
+    | '/experiencia'
+    | '/projetos/cupons'
+    | '/projetos/dynamarket'
+    | '/projetos/mori'
   id:
     | '__root__'
     | '/'
     | '/experiencia'
+    | '/projetos/cupons'
     | '/projetos/dynamarket'
     | '/projetos/mori'
   fileRoutesById: FileRoutesById
@@ -70,6 +90,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ExperienciaRoute: typeof ExperienciaRoute
+  ProjetosCuponsRoute: typeof ProjetosCuponsRoute
   ProjetosDynamarketRoute: typeof ProjetosDynamarketRoute
   ProjetosMoriRoute: typeof ProjetosMoriRoute
 }
@@ -88,6 +109,13 @@ declare module '@tanstack/react-router' {
       path: '/experiencia'
       fullPath: '/experiencia'
       preLoaderRoute: typeof ExperienciaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/cupons': {
+      id: '/projetos/cupons'
+      path: '/projetos/cupons'
+      fullPath: '/projetos/cupons'
+      preLoaderRoute: typeof ProjetosCuponsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projetos/dynamarket': {
@@ -110,6 +138,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ExperienciaRoute: ExperienciaRoute,
+  ProjetosCuponsRoute: ProjetosCuponsRoute,
   ProjetosDynamarketRoute: ProjetosDynamarketRoute,
   ProjetosMoriRoute: ProjetosMoriRoute,
 }
