@@ -51,7 +51,7 @@ Cada arquivo guarda os textos dos dois idiomas lado a lado, em blocos `pt` e `en
 | Cabeçalho, menu do celular e botão PT/EN | `src/components/portfolio/site-header.tsx` |
 | Troca de idioma (como funciona) | `src/lib/i18n.tsx` |
 | Cores, fontes e todo o visual | `src/styles.css` (tokens no topo, em `:root`) |
-| Currículo em PDF para download | `public/Fernanda_Santoro_UXUI_Designer.pdf` |
+| Currículo em PDF para download | `public/Fernanda_Santoro_UXUI_Designer.pdf` (português) e `public/Resume_FernandaSantoro_UX.pdf` (inglês) |
 
 **Imagens dos cases:** ficam em `src/assets/cases/<case>/` e são importadas nas páginas.
 

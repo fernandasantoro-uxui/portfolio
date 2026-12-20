@@ -5,11 +5,14 @@ import { ArrowRight, ArrowUpRight, Check, Copy, FileDown, MapPin } from "lucide-
 import { useProjects } from "@/data/projects";
 import type { ProjectBrief } from "@/data/projects";
 import { contact, useResume } from "@/data/resume";
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 import { useRecruiterMode } from "@/lib/recruiter-mode";
 
-/** Currículo em /public. Na prévia do claude.ai downloads são bloqueados, então avisamos. */
-const CV_URL = `${import.meta.env.BASE_URL}Fernanda_Santoro_UXUI_Designer.pdf`;
+/** Currículos em /public, um por idioma. Na prévia do claude.ai downloads são bloqueados, então avisamos. */
+const CV_URL = {
+  pt: `${import.meta.env.BASE_URL}Fernanda_Santoro_UXUI_Designer.pdf`,
+  en: `${import.meta.env.BASE_URL}Resume_FernandaSantoro_UX.pdf`,
+};
 const IS_PREVIEW = import.meta.env.VITE_ARTIFACT === "1";
 
 const copy = {
@@ -84,7 +87,7 @@ const copy = {
     ],
     location: "Florianópolis, Brazil",
     open: "Open to new opportunities",
-    cv: "Download résumé (PDF, in Portuguese)",
+    cv: "Download résumé (PDF)",
     cvNote: "The Claude preview blocks downloads; on the live site the PDF downloads normally.",
     copyEmail: "Copy email",
     copied: "Copied",
@@ -146,11 +149,12 @@ export function ProfileFacts() {
 
 export function CvButton({ className = "cta cta-primary" }: { className?: string }) {
   const t = useT(copy);
+  const { lang } = useLang();
   const [note, setNote] = useState(false);
   return (
     <span className="rec-cv">
       <a
-        href={CV_URL}
+        href={CV_URL[lang]}
         download
         className={className}
         onClick={(e) => {
