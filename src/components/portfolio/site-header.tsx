@@ -93,7 +93,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link to="/" className="brand-mark" aria-label={t.home}>
-        <span className="brand-square" aria-hidden="true" />
+        <img className="brand-avatar" src={`${import.meta.env.BASE_URL}avatar.svg`} alt="" width="32" height="32" />
         Fernanda Santoro
       </Link>
       <div className="header-end">
