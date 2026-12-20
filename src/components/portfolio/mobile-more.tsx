@@ -2,6 +2,8 @@ import { Children, useState } from "react";
 import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 
+import { useT } from "@/lib/i18n";
+
 /**
  * Lista que, no celular, mostra só os primeiros itens e um botão "Ver mais".
  * No computador tudo aparece e o botão some (CSS: .mobile-more).
@@ -11,7 +13,7 @@ export function MobileMore({
   as: Tag = "ul",
   className,
   visible = 4,
-  moreLabel = "Ver mais",
+  moreLabel,
   children,
 }: {
   as?: "ul" | "ol";
@@ -20,6 +22,7 @@ export function MobileMore({
   moreLabel?: string;
   children: ReactNode;
 }) {
+  const t = useT({ pt: { more: "Ver mais", less: "Ver menos" }, en: { more: "See more", less: "See less" } });
   const [open, setOpen] = useState(false);
   const total = Children.count(children);
   const hidden = total - visible;
@@ -31,7 +34,7 @@ export function MobileMore({
       </Tag>
       {hidden > 0 && (
         <button type="button" className="mobile-more" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          {open ? "Ver menos" : `${moreLabel} (+${hidden})`} <ChevronDown />
+          {open ? t.less : `${moreLabel ?? t.more} (+${hidden})`} <ChevronDown />
         </button>
       )}
     </>

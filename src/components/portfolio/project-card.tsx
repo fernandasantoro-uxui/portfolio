@@ -3,12 +3,17 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { ProjectScene } from "@/components/portfolio/decorative-shapes";
 import type { Project } from "@/data/projects";
+import { useT } from "@/lib/i18n";
 
 type ProjectCardProps = {
   project: Project;
 };
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const t = useT({
+    pt: { skills: "Competências", more: "Acessar estudo de caso" },
+    en: { skills: "Skills", more: "Read the case study" },
+  });
   const internal = project.href?.startsWith("/");
 
   const content = (
@@ -24,14 +29,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <h3>{project.title}</h3>
         <p className="project-summary">{project.summary}</p>
         <p className="project-client">{project.client}</p>
-        <ul className="project-tags" aria-label="Competências">
+        <ul className="project-tags" aria-label={t.skills}>
           {project.tags.map((tag) => (
             <li key={tag}>{tag}</li>
           ))}
         </ul>
         {project.href && (
           <span className="project-more">
-            Acessar estudo de caso {internal ? <ArrowRight /> : <ArrowUpRight />}
+            {t.more} {internal ? <ArrowRight /> : <ArrowUpRight />}
           </span>
         )}
       </div>

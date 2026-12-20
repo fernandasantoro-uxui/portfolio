@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
+import { useT } from "@/lib/i18n";
+
 /**
  * Cabeçalho de seção do estudo de caso.
  * No celular a seção começa recolhida: título e introdução aparecem, e o conteúdo
@@ -17,6 +19,10 @@ export function CaseSectionHead({
   id: string;
   intro?: string;
 }) {
+  const t = useT({
+    pt: { open: "Ver seção", close: "Recolher", section: "seção", see: "Ver" },
+    en: { open: "See section", close: "Collapse", section: "section", see: "See" },
+  });
   const ref = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -34,10 +40,10 @@ export function CaseSectionHead({
         type="button"
         className="section-toggle"
         aria-expanded={open}
-        aria-label={`${open ? "Recolher" : "Ver"} seção: ${title}`}
+        aria-label={`${open ? t.close : t.see} ${t.section}: ${title}`}
         onClick={() => setOpen((o) => !o)}
       >
-        {open ? "Recolher" : "Ver seção"} <ChevronDown />
+        {open ? t.close : t.open} <ChevronDown />
       </button>
     </header>
   );

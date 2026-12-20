@@ -2,6 +2,29 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from "react";
 import { Maximize2, Minus, Plus, Scan, X } from "lucide-react";
 
+import { useT } from "@/lib/i18n";
+
+const copy = {
+  pt: {
+    enlarge: "Ampliar",
+    close: "Fechar",
+    zoomOut: "Afastar",
+    zoomIn: "Aproximar",
+    fit: "Ajustar à tela",
+    hintZoomed: "Arraste para mover · clique para ver inteira",
+    hint: "Clique na imagem para aproximar",
+  },
+  en: {
+    enlarge: "Enlarge",
+    close: "Close",
+    zoomOut: "Zoom out",
+    zoomIn: "Zoom in",
+    fit: "Fit to screen",
+    hintZoomed: "Drag to move · click to see it whole",
+    hint: "Click the image to zoom in",
+  },
+};
+
 type CaseFigureProps = {
   src: string;
   /** Imagem maior aberta ao ampliar (padrão: a mesma de src) */
@@ -14,6 +37,7 @@ type CaseFigureProps = {
 };
 
 export function CaseFigure({ src, full, alt, title, caption, tall }: CaseFigureProps) {
+  const t = useT(copy);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -26,7 +50,7 @@ export function CaseFigure({ src, full, alt, title, caption, tall }: CaseFigureP
           dialogRef.current?.showModal();
           setOpen(true);
         }}
-        aria-label={`Ampliar: ${title ?? alt}`}
+        aria-label={`${t.enlarge}: ${title ?? alt}`}
       >
         <img src={src} alt={alt} loading="lazy" decoding="async" />
         <span className="case-zoom" aria-hidden="true">
@@ -81,6 +105,7 @@ function ZoomViewer({
   title?: string;
   onClose: () => void;
 }) {
+  const t = useT(copy);
   const stageRef = useRef<HTMLDivElement>(null);
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -289,7 +314,7 @@ function ZoomViewer({
       <header className="zv-top">
         <p className="zv-title">{title ?? alt}</p>
         <button type="button" className="zv-btn" onClick={onClose}>
-          <X /> Fechar
+          <X /> {t.close}
         </button>
       </header>
 
@@ -326,7 +351,7 @@ function ZoomViewer({
             className="zv-icon"
             onClick={() => zoomBy(1 / STEP)}
             disabled={!zoomed}
-            aria-label="Afastar"
+            aria-label={t.zoomOut}
           >
             <Minus />
           </button>
@@ -338,16 +363,16 @@ function ZoomViewer({
             className="zv-icon"
             onClick={() => zoomBy(STEP)}
             disabled={view.z >= MAX_ZOOM}
-            aria-label="Aproximar"
+            aria-label={t.zoomIn}
           >
             <Plus />
           </button>
           <button type="button" className="zv-fit" onClick={reset} disabled={!zoomed}>
-            <Scan /> Ajustar à tela
+            <Scan /> {t.fit}
           </button>
         </div>
         <p className="zv-hint">
-          {zoomed ? "Arraste para mover · clique para ver inteira" : "Clique na imagem para aproximar"}
+          {zoomed ? t.hintZoomed : t.hint}
         </p>
       </footer>
     </div>

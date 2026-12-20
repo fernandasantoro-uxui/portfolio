@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 
 /**
  * Modo recrutador: versão resumida do portfólio para a leitura dos primeiros 30 segundos.
- * Liga pelo botão do cabeçalho ou por link: ?modo=recrutador (ou #recrutador).
- * ?modo=completo desliga. A escolha fica salva no navegador de quem visita.
+ * Liga pelo botão do cabeçalho ou por link: ?modo=recrutador (ou #recrutador; em inglês ?mode=recruiter).
+ * ?modo=completo (ou ?mode=full) desliga. A escolha fica salva no navegador de quem visita.
  */
 
 const KEY = "portfolio:modo-recrutador";
@@ -12,9 +12,10 @@ const KEY = "portfolio:modo-recrutador";
 function initialMode() {
   if (typeof window === "undefined") return false;
   try {
-    const param = new URLSearchParams(window.location.search).get("modo");
-    if (param === "recrutador" || window.location.hash === "#recrutador") return true;
-    if (param === "completo") return false;
+    const search = new URLSearchParams(window.location.search);
+    const param = search.get("modo") ?? search.get("mode");
+    if (param === "recrutador" || param === "recruiter" || window.location.hash === "#recrutador") return true;
+    if (param === "completo" || param === "full") return false;
     return window.localStorage.getItem(KEY) === "1";
   } catch {
     return false;

@@ -2,40 +2,126 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, Copy, FileDown, MapPin } from "lucide-react";
 
-import { projects } from "@/data/projects";
+import { useProjects } from "@/data/projects";
 import type { ProjectBrief } from "@/data/projects";
-import { courses, education, experiences, profile } from "@/data/resume";
+import { contact, useResume } from "@/data/resume";
+import { useT } from "@/lib/i18n";
 import { useRecruiterMode } from "@/lib/recruiter-mode";
 
 /** Currículo em /public. Na prévia do claude.ai downloads são bloqueados, então avisamos. */
 const CV_URL = `${import.meta.env.BASE_URL}Fernanda_Santoro_UXUI_Designer.pdf`;
 const IS_PREVIEW = import.meta.env.VITE_ARTIFACT === "1";
 
-const proofs = [
-  {
-    big: "−35%",
-    text: "no tempo de produção de cada conteúdo educacional (de ~10h para ~6h30), com um prompt de IA generativa.",
-    where: "PariPassu",
+const copy = {
+  pt: {
+    proofsLabel: "Resultados",
+    proofs: [
+      {
+        big: "−35%",
+        text: "no tempo de produção de cada conteúdo educacional (de ~10h para ~6h30), com um prompt de IA generativa.",
+        where: "PariPassu",
+      },
+      {
+        big: "KPIs",
+        text: "Redesigns de ponta a ponta em SaaS de RH, embasados em dados de uso e testes, com KPIs após o lançamento.",
+        where: "Ahgora",
+      },
+      {
+        big: "WCAG",
+        text: "Biblioteca de componentes no Figma, documentada e acessível, como primeiro passo para um Design System.",
+        where: "Nexfar",
+      },
+    ],
+    location: "Florianópolis, SC",
+    open: "Aberta a novas oportunidades",
+    cv: "Baixar currículo (PDF)",
+    cvNote: "A prévia do Claude bloqueia downloads; no site publicado o PDF baixa normalmente.",
+    copyEmail: "Copiar e-mail",
+    copied: "Copiado",
+    copy: "Copiar",
+    briefLabel: "Resumo em 30 segundos",
+    briefTitle: "Resumo",
+    briefRead: (time: string) => `· case completo abaixo, ${time} de leitura`,
+    role: "Meu papel",
+    problem: "Problema",
+    solution: "Solução",
+    delivery: "Entrega",
+    tools: "Ferramentas",
+    kicker: "Resumo para recrutadores · leitura de 30 s",
+    pitch:
+      "Sou uma profissional orientada por dados e utilizo de técnicas de research e IA para desenhar fluxos, protótipos e interfaces no Figma, trabalhando junto com Produto, Negócios e Engenharia até o handoff.",
+    cases: "Estudos de caso",
+    seeCase: "Ver case",
+    bottomLabel: "Experiência e competências",
+    experience: "Experiência",
+    education: "Formação e cursos",
+    inProgress: "em andamento",
+    course: "curso",
+    fullExperience: "Experiência completa",
+    skillsTitle: "Competências",
+    skills: ["Pesquisa e usabilidade", "Fluxos e jornadas", "Prototipação e UI", "Design System", "Acessibilidade", "IA no design"],
+    exit: "Quer ver tudo, com processo e bastidores?",
+    exitButton: "Abrir o portfólio completo",
   },
-  {
-    big: "KPIs",
-    text: "Redesigns de ponta a ponta em SaaS de RH, embasados em dados de uso e testes, com KPIs após o lançamento.",
-    where: "Ahgora",
+  en: {
+    proofsLabel: "Results",
+    proofs: [
+      {
+        big: "−35%",
+        text: "production time for each educational piece (from ~10h to ~6.5h), using a generative AI prompt.",
+        where: "PariPassu",
+      },
+      {
+        big: "KPIs",
+        text: "End-to-end redesigns in an HR SaaS, grounded in usage data and tests, with KPIs tracked after launch.",
+        where: "Ahgora",
+      },
+      {
+        big: "WCAG",
+        text: "A documented, accessible component library in Figma, as a first step toward a Design System.",
+        where: "Nexfar",
+      },
+    ],
+    location: "Florianópolis, Brazil",
+    open: "Open to new opportunities",
+    cv: "Download résumé (PDF, in Portuguese)",
+    cvNote: "The Claude preview blocks downloads; on the live site the PDF downloads normally.",
+    copyEmail: "Copy email",
+    copied: "Copied",
+    copy: "Copy",
+    briefLabel: "30-second summary",
+    briefTitle: "Summary",
+    briefRead: (time: string) => `· full case below, ${time} read`,
+    role: "My role",
+    problem: "Problem",
+    solution: "Solution",
+    delivery: "Deliverables",
+    tools: "Tools",
+    kicker: "Summary for recruiters · 30-second read",
+    pitch:
+      "I'm a data-driven professional and use research techniques and AI to design flows, prototypes and interfaces in Figma, working with Product, Business and Engineering through handoff.",
+    cases: "Case studies",
+    seeCase: "See case",
+    bottomLabel: "Experience and skills",
+    experience: "Experience",
+    education: "Education and courses",
+    inProgress: "in progress",
+    course: "course",
+    fullExperience: "Full experience",
+    skillsTitle: "Skills",
+    skills: ["Research and usability", "Flows and journeys", "Prototyping and UI", "Design System", "Accessibility", "AI in design"],
+    exit: "Want to see everything, with process and behind the scenes?",
+    exitButton: "Open the full portfolio",
   },
-  {
-    big: "WCAG",
-    text: "Biblioteca de componentes no Figma, documentada e acessível, como primeiro passo para um Design System.",
-    where: "Nexfar",
-  },
-];
+};
 
-const skills = ["Pesquisa e usabilidade", "Fluxos e jornadas", "Prototipação e UI", "Design System", "Acessibilidade", "IA no design"];
 const mainTools = ["Figma", "Claude Code", "Metabase", "Clarity", "Hotjar", "Jira"];
 
 export function ProofList({ className = "rec-proofs" }: { className?: string }) {
+  const t = useT(copy);
   return (
-    <ul className={className} aria-label="Resultados">
-      {proofs.map((p) => (
+    <ul className={className} aria-label={t.proofsLabel}>
+      {t.proofs.map((p) => (
         <li key={p.where}>
           <strong>{p.big}</strong>
           <p>{p.text}</p>
@@ -47,17 +133,19 @@ export function ProofList({ className = "rec-proofs" }: { className?: string }) 
 }
 
 export function ProfileFacts() {
+  const t = useT(copy);
   return (
     <ul className="rec-facts">
       <li>
-        <MapPin /> Florianópolis, SC
+        <MapPin /> {t.location}
       </li>
-      <li className="rec-open">Aberta a novas oportunidades</li>
+      <li className="rec-open">{t.open}</li>
     </ul>
   );
 }
 
 export function CvButton({ className = "cta cta-primary" }: { className?: string }) {
+  const t = useT(copy);
   const [note, setNote] = useState(false);
   return (
     <span className="rec-cv">
@@ -72,36 +160,35 @@ export function CvButton({ className = "cta cta-primary" }: { className?: string
           }
         }}
       >
-        <FileDown /> Baixar currículo (PDF)
+        <FileDown /> {t.cv}
       </a>
-      {note && (
-        <small role="status">A prévia do Claude bloqueia downloads; no site publicado o PDF baixa normalmente.</small>
-      )}
+      {note && <small role="status">{t.cvNote}</small>}
     </span>
   );
 }
 
 function CopyEmail() {
+  const t = useT(copy);
   const [copied, setCopied] = useState(false);
   return (
     <span className="rec-email">
-      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
       <button
         type="button"
         className="rec-copy"
         onClick={async () => {
           try {
-            await navigator.clipboard.writeText(profile.email);
+            await navigator.clipboard.writeText(contact.email);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
           } catch {
             /* sem área de transferência: o e-mail continua visível para copiar à mão */
           }
         }}
-        aria-label="Copiar e-mail"
+        aria-label={t.copyEmail}
       >
         {copied ? <Check /> : <Copy />}
-        {copied ? "Copiado" : "Copiar"}
+        {copied ? t.copied : t.copy}
       </button>
     </span>
   );
@@ -109,17 +196,18 @@ function CopyEmail() {
 
 /** Bloco de resumo no topo de cada case */
 export function CaseBrief({ brief }: { brief: ProjectBrief }) {
+  const t = useT(copy);
   const rows: [string, string | undefined][] = [
-    ["Meu papel", brief.papel],
-    ["Problema", brief.problema],
-    ["Solução", brief.solucao],
-    ["Entrega", brief.entrega],
-    ["Ferramentas", brief.ferramentas],
+    [t.role, brief.papel],
+    [t.problem, brief.problema],
+    [t.solution, brief.solucao],
+    [t.delivery, brief.entrega],
+    [t.tools, brief.ferramentas],
   ];
   return (
-    <aside className="case-brief" aria-label="Resumo em 30 segundos">
+    <aside className="case-brief" aria-label={t.briefLabel}>
       <p className="case-brief-title">
-        Resumo <span>· case completo abaixo, {brief.leitura} de leitura</span>
+        {t.briefTitle} <span>{t.briefRead(brief.leitura)}</span>
       </p>
       <dl>
         {rows
@@ -136,24 +224,23 @@ export function CaseBrief({ brief }: { brief: ProjectBrief }) {
 }
 
 export function RecruiterSummary() {
+  const t = useT(copy);
   const { setRecruiter } = useRecruiterMode();
-  const cases = projects.filter((p) => p.brief && p.href);
+  const profile = useResume();
+  const cases = useProjects().filter((p) => p.brief && p.href);
 
   return (
     <main className="rec">
       {/* ---------- Quem é ---------- */}
       <section className="rec-top" aria-labelledby="rec-title">
         <div className="rec-id">
-          <p className="rec-kicker">Resumo para recrutadores · leitura de 30 s</p>
+          <p className="rec-kicker">{t.kicker}</p>
           <h1 id="rec-title">{profile.name}</h1>
           <p className="rec-role">
-            {profile.title} <span>Júnior/Pleno</span>
+            {profile.title} <span>{profile.level}</span>
           </p>
           <ProfileFacts />
-          <p className="rec-pitch">
-            Sou uma profissional orientada por dados e utilizo de técnicas de research e IA para desenhar fluxos,
-            protótipos e interfaces no Figma, trabalhando junto com Produto, Negócios e Engenharia até o handoff.
-          </p>
+          <p className="rec-pitch">{t.pitch}</p>
           <div className="rec-actions" id="contato">
             <div className="rec-buttons">
               <a href={profile.linkedin} className="cta cta-primary" target="_blank" rel="noreferrer">
@@ -171,7 +258,7 @@ export function RecruiterSummary() {
       {/* ---------- Cases ---------- */}
       <section className="rec-section" id="projetos" aria-labelledby="rec-cases">
         <h2 id="rec-cases" className="rec-h2">
-          Estudos de caso
+          {t.cases}
         </h2>
         <ul className="rec-cases">
           {cases.map((p) => (
@@ -186,20 +273,20 @@ export function RecruiterSummary() {
                   <h3>{p.title}</h3>
                   <dl>
                     <div>
-                      <dt>Problema</dt>
+                      <dt>{t.problem}</dt>
                       <dd>{p.brief!.problema}</dd>
                     </div>
                     <div>
-                      <dt>Meu papel</dt>
+                      <dt>{t.role}</dt>
                       <dd>{p.brief!.papel}</dd>
                     </div>
                     <div>
-                      <dt>Entrega</dt>
+                      <dt>{t.delivery}</dt>
                       <dd>{p.brief!.entrega}</dd>
                     </div>
                   </dl>
                   <span className="rec-more">
-                    Ver case · {p.brief!.leitura} <ArrowRight />
+                    {t.seeCase} · {p.brief!.leitura} <ArrowRight />
                   </span>
                 </div>
               </Link>
@@ -209,11 +296,11 @@ export function RecruiterSummary() {
       </section>
 
       {/* ---------- Trajetória ---------- */}
-      <section className="rec-section rec-bottom" aria-label="Experiência e competências">
+      <section className="rec-section rec-bottom" aria-label={t.bottomLabel}>
         <div>
-          <h2 className="rec-h2">Experiência</h2>
+          <h2 className="rec-h2">{t.experience}</h2>
           <ul className="rec-exp">
-            {experiences.map((e) => (
+            {profile.experiences.map((e) => (
               <li key={e.company}>
                 <strong>{e.company}</strong>
                 <span>
@@ -224,47 +311,49 @@ export function RecruiterSummary() {
               </li>
             ))}
           </ul>
-          <h2 className="rec-h2 rec-gap">Formação e cursos</h2>
+          <h2 className="rec-h2 rec-gap">{t.education}</h2>
           <ul className="rec-exp">
-            {education.map((e) => (
+            {profile.education.map((e) => (
               <li key={e.school}>
                 <strong>{e.school}</strong>
-                <span>{e.period.includes("previsto") ? `${e.course} · em andamento` : e.course}</span>
-                <time>{e.period.replace(" (previsto)", "")}</time>
+                <span>{e.inProgress ? `${e.course} · ${t.inProgress}` : e.course}</span>
+                <time>{e.period.replace(/ \((previsto|expected)\)/, "")}</time>
               </li>
             ))}
-            {courses.map((c) => (
+            {profile.courses.map((c) => (
               <li key={c.course}>
                 <strong>{c.school}</strong>
-                <span>{c.course} · curso</span>
+                <span>
+                  {c.course} · {t.course}
+                </span>
                 <time>{c.period}</time>
               </li>
             ))}
           </ul>
           <Link to="/experiencia" className="rec-link">
-            Experiência completa <ArrowRight />
+            {t.fullExperience} <ArrowRight />
           </Link>
         </div>
         <div>
-          <h2 className="rec-h2">Competências</h2>
+          <h2 className="rec-h2">{t.skillsTitle}</h2>
           <ul className="rec-chips">
-            {skills.map((s) => (
+            {t.skills.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ul>
-          <h2 className="rec-h2 rec-gap">Ferramentas</h2>
+          <h2 className="rec-h2 rec-gap">{t.tools}</h2>
           <ul className="rec-chips rec-chips--tools">
-            {mainTools.map((t) => (
-              <li key={t}>{t}</li>
+            {mainTools.map((tool) => (
+              <li key={tool}>{tool}</li>
             ))}
           </ul>
         </div>
       </section>
 
       <p className="rec-exit">
-        Quer ver tudo, com processo e bastidores?{" "}
+        {t.exit}{" "}
         <button type="button" onClick={() => setRecruiter(false)}>
-          Abrir o portfólio completo <ArrowRight />
+          {t.exitButton} <ArrowRight />
         </button>
       </p>
     </main>

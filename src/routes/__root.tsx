@@ -1,5 +1,6 @@
 import { HeadContent, Outlet, createRootRoute } from "@tanstack/react-router";
 
+import { LanguageProvider } from "@/lib/i18n";
 import { RecruiterModeProvider } from "@/lib/recruiter-mode";
 
 export const Route = createRootRoute({
@@ -8,9 +9,11 @@ export const Route = createRootRoute({
 
 function RootLayout() {
   return (
-    <RecruiterModeProvider>
-      <HeadContent />
-      <Outlet />
-    </RecruiterModeProvider>
+    <LanguageProvider>
+      <RecruiterModeProvider>
+        <HeadContent />
+        <Outlet />
+      </RecruiterModeProvider>
+    </LanguageProvider>
   );
 }

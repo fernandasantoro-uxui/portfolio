@@ -9,7 +9,8 @@ import { MobileMore } from "@/components/portfolio/mobile-more";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { Button } from "@/components/ui/button";
 import { slugify } from "@/lib/utils";
-import { courses, education, experiences, profile, skills, tools } from "@/data/resume";
+import { useResume } from "@/data/resume";
+import { useDocumentTitle, useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/experiencia")({
   head: () => ({
@@ -25,7 +26,37 @@ export const Route = createFileRoute("/experiencia")({
   component: ExperiencePage,
 });
 
+const copy = {
+  pt: {
+    docTitle: "Experiência — Fernanda Santoro, Product Designer | UX/UI Designer",
+    eyebrow: "Experiência",
+    highlights: "Ver destaques",
+    sideLabel: "Competências, ferramentas e formação",
+    skills: "Competências",
+    tools: "Ferramentas",
+    education: "Formação",
+    courses: "Cursos",
+    email: "E-mail",
+  },
+  en: {
+    docTitle: "Experience — Fernanda Santoro, Product Designer | UX/UI Designer",
+    eyebrow: "Experience",
+    highlights: "See highlights",
+    sideLabel: "Skills, tools and education",
+    skills: "Skills",
+    tools: "Tools",
+    education: "Education",
+    courses: "Courses",
+    email: "Email",
+  },
+};
+
 function ExperiencePage() {
+  const t = useT(copy);
+  const profile = useResume();
+  const { experiences, skills, tools, education, courses } = profile;
+  useDocumentTitle(t.docTitle);
+
   return (
     <div className="portfolio-shell">
       <SiteHeader />
@@ -33,10 +64,12 @@ function ExperiencePage() {
       <main>
         <section className="cv-hero" aria-labelledby="cv-title">
           <div className="cv-hero-text">
-            <p className="eyebrow">Experiência</p>
+            <p className="eyebrow">{t.eyebrow}</p>
             <h1 id="cv-title">
               {profile.name}
-              <span>{profile.title} · Júnior/Pleno</span>
+              <span>
+                {profile.title} · {profile.level}
+              </span>
             </h1>
             <ProfileFacts />
             {profile.summary.split(/(?<=\.)\s+/).map((sentence) => (
@@ -53,7 +86,7 @@ function ExperiencePage() {
               <CvButton className="cta" />
               <Button asChild variant="outline" size="lg">
                 <a href={`mailto:${profile.email}`}>
-                  E-mail <Mail />
+                  {t.email} <Mail />
                 </a>
               </Button>
             </div>
@@ -66,7 +99,9 @@ function ExperiencePage() {
 
         <div className="cv-body">
           <section className="cv-main" aria-labelledby="exp-title">
-            <h2 id="exp-title" className="cv-section-title">Experiência</h2>
+            <h2 id="exp-title" className="cv-section-title">
+              {t.eyebrow}
+            </h2>
             <ol className="timeline">
               {experiences.map((item) => (
                 <li key={item.company} id={slugify(item.company)} className="timeline-item">
@@ -80,7 +115,7 @@ function ExperiencePage() {
                       {item.context && <span> · {item.context}</span>}
                     </h3>
                     <p className="timeline-company">{item.company}</p>
-                    <MobileMore visible={1} moreLabel="Ver destaques">
+                    <MobileMore visible={1} moreLabel={t.highlights}>
                       {item.highlights.map((text) => (
                         <li key={text}>{text}</li>
                       ))}
@@ -91,9 +126,9 @@ function ExperiencePage() {
             </ol>
           </section>
 
-          <aside className="cv-side" aria-label="Competências, ferramentas e formação">
+          <aside className="cv-side" aria-label={t.sideLabel}>
             <section>
-              <h2 className="cv-side-title">Competências</h2>
+              <h2 className="cv-side-title">{t.skills}</h2>
               <dl className="skill-list">
                 {skills.map((skill) => (
                   <div key={skill.name}>
@@ -105,7 +140,7 @@ function ExperiencePage() {
             </section>
 
             <section>
-              <h2 className="cv-side-title">Ferramentas</h2>
+              <h2 className="cv-side-title">{t.tools}</h2>
               <ul className="tool-list">
                 {tools.map((tool) => (
                   <li key={tool}>{tool}</li>
@@ -114,7 +149,7 @@ function ExperiencePage() {
             </section>
 
             <section>
-              <h2 className="cv-side-title">Formação</h2>
+              <h2 className="cv-side-title">{t.education}</h2>
               <ul className="edu-list">
                 {education.map((item) => (
                   <li key={item.school} id={slugify(item.school)}>
@@ -128,7 +163,7 @@ function ExperiencePage() {
             </section>
 
             <section>
-              <h2 className="cv-side-title">Cursos</h2>
+              <h2 className="cv-side-title">{t.courses}</h2>
               <ul className="edu-list">
                 {courses.map((item) => (
                   <li key={item.course}>

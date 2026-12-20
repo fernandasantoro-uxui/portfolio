@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 
+import { useT } from "@/lib/i18n";
+
 export function BackToTop() {
+  const label = useT({ pt: "Voltar ao topo", en: "Back to top" });
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -16,7 +19,7 @@ export function BackToTop() {
       type="button"
       className="back-to-top"
       data-visible={visible}
-      aria-label="Voltar ao topo"
+      aria-label={label}
       tabIndex={visible ? 0 : -1}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     >

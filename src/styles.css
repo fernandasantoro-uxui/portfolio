@@ -1086,6 +1086,30 @@ a.chrono-entry:hover strong { color: var(--orange); }
 .mode-short { display: none; }
 .mode-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
+/* Idioma: PT | EN */
+.lang-toggle { display: inline-flex; border: 1px solid var(--ink); }
+.lang-toggle button {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.8125rem/1 var(--font-body);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.lang-toggle button + button { border-left: 1px solid var(--ink); }
+.lang-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--wall); }
+.lang-toggle button:not([aria-pressed="true"]):hover { background: var(--wall-2); }
+.lang-toggle button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+/* No celular a troca de idioma fica dentro do menu */
+.mobile-menu .lang-toggle { justify-self: start; margin: 12px 0 8px; }
+.mobile-menu .lang-toggle button { min-width: 48px; min-height: 40px; }
+@media (max-width: 560px) {
+  .header-end > .lang-toggle { display: none; }
+}
+
 .rec { max-width: var(--max-w); margin: 0 auto; padding: clamp(28px, 4vw, 48px) var(--pad-x) clamp(56px, 7vw, 88px); }
 .rec-top {
   display: grid;

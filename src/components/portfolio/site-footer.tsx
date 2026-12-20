@@ -2,16 +2,38 @@ import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 
 import { ContactArt } from "@/components/portfolio/decorative-shapes";
 
-import { profile } from "@/data/resume";
+import { contact as profile } from "@/data/resume";
+import { useT } from "@/lib/i18n";
+
+const copy = {
+  pt: {
+    eyebrow: "Contato",
+    title: ["Vamos ", "conversar"],
+    social: "Redes",
+    availability: "Disponibilidade",
+    availabilityText: "Aberta a novas oportunidades e boas conversas sobre produto.",
+    top: "Voltar ao topo",
+  },
+  en: {
+    eyebrow: "Contact",
+    title: ["Let's ", "talk"],
+    social: "Social",
+    availability: "Availability",
+    availabilityText: "Open to new opportunities and good conversations about product.",
+    top: "Back to top",
+  },
+};
 
 export function SiteFooter() {
+  const t = useT(copy);
   return (
     <footer className="site-footer" id="contato">
       <ContactArt className="footer-art" />
       <div className="footer-inner">
-        <p className="eyebrow">Contato</p>
+        <p className="eyebrow">{t.eyebrow}</p>
         <h2>
-          Vamos <span>conversar</span>
+          {t.title[0]}
+          <span>{t.title[1]}</span>
         </h2>
 
         <div className="visitor-grid">
@@ -22,21 +44,21 @@ export function SiteFooter() {
             </a>
           </div>
           <div>
-            <h3>Redes</h3>
+            <h3>{t.social}</h3>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="footer-link">
               LinkedIn <ArrowUpRight />
             </a>
           </div>
           <div>
-            <h3>Disponibilidade</h3>
-            <p>Aberta a novas oportunidades e boas conversas sobre produto.</p>
+            <h3>{t.availability}</h3>
+            <p>{t.availabilityText}</p>
           </div>
         </div>
       </div>
       <div className="footer-bottom">
         <span>Fernanda Santoro © 2026</span>
         <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-          Voltar ao topo <ArrowUp />
+          {t.top} <ArrowUp />
         </button>
       </div>
     </footer>
