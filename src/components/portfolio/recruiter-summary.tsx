@@ -171,7 +171,7 @@ export function CvButton({ className = "cta cta-primary" }: { className?: string
   );
 }
 
-function CopyEmail() {
+export function CopyEmail() {
   const t = useT(copy);
   const [copied, setCopied] = useState(false);
   return (

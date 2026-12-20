@@ -567,7 +567,9 @@ a.chrono-entry:hover strong { color: var(--orange); }
 .cv-hero h1 span { display: block; margin-top: 12px; font-size: 0.4em; letter-spacing: -0.02em; color: var(--green); }
 .cv-summary { margin-top: 28px; max-width: 60ch; color: var(--ink-2); font-size: 1.075rem; }
 .cv-hero .hero-actions .btn { min-height: 48px; }
-.cv-contact { margin-top: 14px; font-size: 0.875rem; color: var(--ink-2); }
+.cv-actions { width: fit-content; max-width: 100%; margin-top: 36px; }
+.cv-actions .rec-email { justify-self: stretch; }
+.cv-actions .hero-actions { margin-top: 0; }
 .cv-hero-art { aspect-ratio: 16 / 11; overflow: hidden; }
 
 .cv-body {

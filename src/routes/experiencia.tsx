@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Linkedin, Mail } from "lucide-react";
+import { Linkedin } from "lucide-react";
 
 import { BackToTop } from "@/components/portfolio/back-to-top";
 import { ExperienceArt } from "@/components/portfolio/decorative-shapes";
 import { SiteFooter } from "@/components/portfolio/site-footer";
-import { CvButton, ProfileFacts } from "@/components/portfolio/recruiter-summary";
+import { CopyEmail, CvButton, ProfileFacts } from "@/components/portfolio/recruiter-summary";
 import { MobileMore } from "@/components/portfolio/mobile-more";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { Button } from "@/components/ui/button";
@@ -36,7 +36,6 @@ const copy = {
     tools: "Ferramentas",
     education: "Formação",
     courses: "Cursos",
-    email: "E-mail",
   },
   en: {
     docTitle: "Experience — Fernanda Santoro, Product Designer | UX/UI Designer",
@@ -47,7 +46,6 @@ const copy = {
     tools: "Tools",
     education: "Education",
     courses: "Courses",
-    email: "Email",
   },
 };
 
@@ -77,20 +75,17 @@ function ExperiencePage() {
                 {sentence}
               </p>
             ))}
-            <div className="hero-actions">
-              <Button asChild variant="primary" size="lg">
-                <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                  LinkedIn <Linkedin />
-                </a>
-              </Button>
-              <CvButton className="cta" />
-              <Button asChild variant="outline" size="lg">
-                <a href={`mailto:${profile.email}`}>
-                  {t.email} <Mail />
-                </a>
-              </Button>
+            <div className="rec-actions cv-actions">
+              <div className="hero-actions">
+                <Button asChild variant="primary" size="lg">
+                  <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                    LinkedIn <Linkedin />
+                  </a>
+                </Button>
+                <CvButton className="cta" />
+              </div>
+              <CopyEmail />
             </div>
-            <p className="cv-contact">{profile.email}</p>
           </div>
           <div className="cv-hero-art" aria-hidden="true">
             <ExperienceArt />
